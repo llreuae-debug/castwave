@@ -1,0 +1,30 @@
+logLevel: info
+
+authMethod: http
+authHTTPAddress: ${APP_URL:-http://host.docker.internal:3000}/api/media/auth?secret=${MEDIA_SHARED_SECRET}
+
+rtmp: yes
+rtmpAddress: :1935
+
+srt: yes
+srtAddress: :8890
+
+hls: yes
+hlsAddress: :8888
+
+webrtc: yes
+webrtcAddress: :8889
+
+paths:
+  all:
+    source: publisher
+    runOnReady: >
+      sh -c 'curl -sS -X POST "${APP_URL:-http://host.docker.internal:3000}/api/media/events"
+      -H "Content-Type: application/json"
+      -H "x-media-secret: ${MEDIA_SHARED_SECRET}"
+      -d "{\"path\":\"$MTX_PATH\",\"event\":\"ready\"}"'
+    runOnNotReady: >
+      sh -c 'curl -sS -X POST "${APP_URL:-http://host.docker.internal:3000}/api/media/events"
+      -H "Content-Type: application/json"
+      -H "x-media-secret: ${MEDIA_SHARED_SECRET}"
+      -d "{\"path\":\"$MTX_PATH\",\"event\":\"not_ready\"}"'

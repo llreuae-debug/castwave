@@ -1,0 +1,82 @@
+feature,area,priority,original,clone,notes
+Sign up and sign in with email,auth,must,yes,no,login methods need verifying in own account
+Sign in with Google,auth,should,yes,no,verify
+App shell with sidebar top bar and light/dark,shell,must,yes,no,S03
+Home dashboard with source cards,dashboard,must,yes,no,S02
+Create menu (studio encoder pre-recorded 24h),dashboard,must,yes,no,S04
+Connect YouTube via OAuth,destinations,must,yes,no,needs your own Google API project and quota
+Connect Facebook page/profile via OAuth,destinations,must,yes,no,needs Meta app review
+Connect Twitch via OAuth,destinations,must,yes,no,
+Custom RTMP destination,destinations,must,yes,no,unlocks Steam Amazon Kick etc without APIs
+Connect LinkedIn Live,destinations,should,yes,no,LinkedIn Live API access is gated
+Connect X Kick TikTok Instagram,destinations,could,yes,no,APIs restricted; custom RTMP fallback
+45+ platform catalogue,destinations,could,yes,no,most are RTMP presets
+Destination limit per plan,destinations,must,yes,no,2/5/10/30/50
+Upload video from device,library,must,yes,no,mp4 mov m4v webm
+Media library (My Content) with storage meter,library,must,yes,no,S26
+Import from Google Drive,library,should,yes,no,
+Import from Dropbox OneDrive Zoom,library,could,yes,no,
+Pre-recorded stream wizard (video destinations details schedule),pre-recorded,must,yes,no,core loop F02
+Go live now or schedule up to 60 days,scheduling,must,yes,no,
+Stream title and description per stream,pre-recorded,must,yes,no,description field to verify
+Thumbnail upload,pre-recorded,should,yes,no,verify
+Loop video,pre-recorded,should,yes,no,Basic+
+Repeat stream (every N days/weeks x occurrences),scheduling,should,yes,no,Standard+
+Captions typed or SRT import,pre-recorded,could,yes,no,Standard+ burn-in
+Playlist streaming,pre-recorded,could,yes,no,Professional+
+YouTube advanced options (DVR Kids monetization delete VOD 360),pre-recorded,could,yes,no,
+24/7 streaming up to 30 days,pre-recorded,could,yes,no,add-on
+Pre-recorded length limit per plan,pre-recorded,must,yes,no,15m/1h/3h/8h/20h
+Free plan scheduled event cap (3),scheduling,must,yes,no,
+Streams list upcoming and past,streams,must,yes,no,S08
+Stream detail edit cancel delete,streams,must,yes,no,S09
+Scheduler worker that starts streams on time,backend,must,yes,no,hard part
+Cloud relay one input to N destinations,backend,must,yes,no,hard part
+Transcode to 720p/1080p by plan,backend,must,yes,no,
+Encoder stream keys with server URL and copy,encoder,must,yes,no,S14
+RTMP ingest,encoder,must,yes,no,
+RTMPS SRT WHIP ingest,encoder,should,yes,no,Basic+
+Encoder signal status (waiting/receiving),encoder,must,yes,no,
+Multiple stream keys per plan,encoder,should,yes,no,1/1/2/5/10
+Backup stream key,encoder,could,yes,no,Enterprise
+Encoder session length cap per plan,encoder,must,yes,no,
+Browser studio with camera and mic,studio,must,yes,no,WebRTC
+Studio go live to destinations at 720p/1080p,studio,must,yes,no,server-side composite
+Invite guests by link without account,studio,must,yes,no,4-16 by plan
+Screen share,studio,must,yes,no,
+Layouts (5) frame shapes and portrait mode,studio,should,yes,no,
+Brand setup: color font preset logo background,studio,should,yes,no,
+Banners and tickers,studio,should,yes,no,
+Intro outro and instant overlays,studio,could,yes,no,
+Share media (video image audio) and background music,studio,should,yes,no,your own built-in assets only
+Up to 4 cameras per person,studio,could,yes,no,
+Record as you stream and download MP4,studio,must,yes,no,
+Recording-only mode,studio,should,yes,no,
+Schedule a studio broadcast,studio,should,yes,no,
+Instant Studio permanent link with custom slug,studio,should,yes,no,
+Private chat with guests,studio,should,yes,no,
+Teleprompter / script,studio,could,yes,no,Professional+
+Live Sales product cards and QR,studio,could,yes,no,Professional+
+RTMP source into studio,studio,could,yes,no,Professional+
+Guest sign-in requirement option,studio,could,yes,no,
+Unified chat from YouTube Facebook Twitch,chat,should,yes,no,per-platform chat APIs
+Show viewer comment on screen,chat,should,yes,no,
+Stream player with embed code,players,should,yes,no,Basic+
+Player options style chat password domain restriction,players,should,yes,no,
+Custom websites on own domain,websites,could,yes,no,articles not read yet
+Team invite by email with role,team,should,yes,no,
+Seat limit per plan,team,should,yes,no,1/1/4/6/10
+Plans and Stripe checkout monthly/yearly,billing,must,yes,no,
+Add-ons (destinations seats storage bandwidth 24/7),billing,should,yes,no,
+Pause and cancel subscription,billing,should,yes,no,
+Upgrade prompts on locked features,billing,must,yes,no,
+Bandwidth metering,billing,should,yes,no,
+Notifications (stream started failed),notifications,should,yes,no,
+Watermark on free plan,branding,could,yes,no,your own logo
+Viewer counter and performance tracking,analytics,could,yes,no,
+Mobile apps iOS Android,mobile,could,yes,skip,separate project
+OneStream name logo copy and illustrations,brand,could,yes,skip,owned by OneStream
+Built-in visuals and music library,assets,could,yes,skip,licensed content; supply your own
+Their platform partner approvals,integrations,could,yes,skip,apply under your own developer accounts
+Their creator base,network,could,yes,skip,the network is not part of the product
+Affiliate program,growth,could,yes,skip,business program not product

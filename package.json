@@ -1,0 +1,20 @@
+{
+  "name": "castwave",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "dev:worker": "pnpm --filter worker dev",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "e2e": "pnpm --filter web e2e",
+    "db:push": "pnpm --filter @castwave/db push",
+    "db:migrate": "pnpm --filter @castwave/db migrate",
+    "db:seed": "pnpm --filter @castwave/db seed"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "tsx": "^4.19.3"
+  }
+}
