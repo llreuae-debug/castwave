@@ -92,6 +92,7 @@ export const workspaces = pgTable(
     currentPeriodEnd: timestamp('current_period_end', { withTimezone: true }),
     cancelAtPeriodEnd: boolean('cancel_at_period_end').notNull().default(false),
     storageUsedBytes: bigint('storage_used_bytes', { mode: 'number' }).notNull().default(0),
+    trialEndsAt: timestamp('trial_ends_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
@@ -592,6 +593,8 @@ export const products = pgTable(
     currency: text('currency').notNull().default('usd'),
     url: text('url').notNull(),
     imageMediaId: uuid('image_media_id').references(() => mediaItems.id, { onDelete: 'set null' }),
+    shopifyProductId: text('shopify_product_id'),
+    shopifyVariantId: text('shopify_variant_id'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
@@ -613,4 +616,360 @@ export const notifications = pgTable(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index('notifications_ws_user_created_idx').on(t.workspaceId, t.userId, t.createdAt)]
+);
+
+// --- Add-on schema (Milestones 8-11) ---
+
+export const hostedVideos = pgTable(
+  'hosted_videos',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    workspaceId: uuid('workspace_id')
+      .notNull()
+      .references(() => workspaces.id, { onDelete: 'cascade' }),
+    mediaId: uuid('media_id').references(() => mediaItems.id, { onDelete: 'set null' }),
+    streamId: uuid('stream_id').references(() => streams.id, { onDelete: 'set null' }),
+    title: text('title').notNull(),
+    description: text('description'),
+    thumbnailMediaId: uuid('thumbnail_media_id').references(() => mediaItems.id, {
+      onDelete: 'set null',
+    }),
+    hlsKey: text('hls_key'),
+    visibility: text('visibility').notNull().default('private'),
+    publishAt: timestamp('publish_at', { withTimezone: true }),
+    passwordHash: text('password_hash'),
+    emailGate: boolean('email_gate').notNull().default(false),
+    cta: jsonb('cta')
+      .$type<Array<{ label: string; url: string; show_at_seconds: number }>>()
+      .notNull()
+      .default([]),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('hosted_videos_ws_created_idx').on(t.workspaceId, t.createdAt)]
+);
+
+export const collections = pgTable(
+  'collections',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    workspaceId: uuid('workspace_id')
+      .notNull()
+      .references(() => workspaces.id, { onDelete: 'cascade' }),
+    name: text('name').notNull(),
+    layout: text('layout').notNull().default('playlist'),
+    embedToken: text('embed_token').notNull().unique(),
+    theme: jsonb('theme').$type<Record<string, unknown>>().notNull().default({}),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('collections_ws_idx').on(t.workspaceId)]
+);
+
+export const collectionItems = pgTable(
+  'collection_items',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    collectionId: uuid('collection_id')
+      .notNull()
+      .references(() => collections.id, { onDelete: 'cascade' }),
+    videoId: uuid('video_id')
+      .notNull()
+      .references(() => hostedVideos.id, { onDelete: 'cascade' }),
+    position: integer('position').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('collection_items_col_pos_uidx').on(t.collectionId, t.position),
+    uniqueIndex('collection_items_col_vid_uidx').on(t.collectionId, t.videoId),
+    index('collection_items_vid_idx').on(t.videoId),
+  ]
+);
+
+export const watchPages = pgTable(
+  'watch_pages',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    workspaceId: uuid('workspace_id')
+      .notNull()
+      .references(() => workspaces.id, { onDelete: 'cascade' }),
+    slug: citext('slug').notNull().unique(),
+    title: text('title').notNull(),
+    playerId: uuid('player_id').references(() => streamPlayers.id, { onDelete: 'set null' }),
+    offlineMode: text('offline_mode').notNull().default('countdown'),
+    offlineVideoId: uuid('offline_video_id').references(() => hostedVideos.id, {
+      onDelete: 'set null',
+    }),
+    offlineCollectionId: uuid('offline_collection_id').references(() => collections.id, {
+      onDelete: 'set null',
+    }),
+    branding: jsonb('branding').$type<Record<string, unknown>>().notNull().default({}),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('watch_pages_ws_idx').on(t.workspaceId)]
+);
+
+export const viewers = pgTable(
+  'viewers',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    workspaceId: uuid('workspace_id')
+      .notNull()
+      .references(() => workspaces.id, { onDelete: 'cascade' }),
+    email: citext('email').notNull(),
+    name: text('name'),
+    marketingOptIn: boolean('marketing_opt_in').notNull().default(false),
+    stripeCustomerId: text('stripe_customer_id'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex('viewers_ws_email_uidx').on(t.workspaceId, t.email)]
+);
+
+export const payoutAccounts = pgTable('payout_accounts', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  workspaceId: uuid('workspace_id')
+    .notNull()
+    .unique()
+    .references(() => workspaces.id, { onDelete: 'cascade' }),
+  stripeAccountId: text('stripe_account_id').notNull().unique(),
+  chargesEnabled: boolean('charges_enabled').notNull().default(false),
+  payoutsEnabled: boolean('payouts_enabled').notNull().default(false),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const offers = pgTable(
+  'offers',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    workspaceId: uuid('workspace_id')
+      .notNull()
+      .references(() => workspaces.id, { onDelete: 'cascade' }),
+    kind: text('kind').notNull(),
+    name: text('name').notNull(),
+    priceCents: integer('price_cents').notNull(),
+    currency: text('currency').notNull().default('usd'),
+    interval: text('interval'),
+    streamId: uuid('stream_id').references(() => streams.id, { onDelete: 'cascade' }),
+    videoId: uuid('video_id').references(() => hostedVideos.id, { onDelete: 'cascade' }),
+    collectionId: uuid('collection_id').references(() => collections.id, { onDelete: 'cascade' }),
+    rentalHours: integer('rental_hours'),
+    active: boolean('active').notNull().default(true),
+    stripePriceId: text('stripe_price_id'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('offers_ws_active_idx').on(t.workspaceId, t.active),
+    index('offers_stream_idx').on(t.streamId),
+    index('offers_video_idx').on(t.videoId),
+    index('offers_collection_idx').on(t.collectionId),
+  ]
+);
+
+export const purchases = pgTable(
+  'purchases',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    workspaceId: uuid('workspace_id')
+      .notNull()
+      .references(() => workspaces.id, { onDelete: 'cascade' }),
+    viewerId: uuid('viewer_id')
+      .notNull()
+      .references(() => viewers.id, { onDelete: 'cascade' }),
+    offerId: uuid('offer_id')
+      .notNull()
+      .references(() => offers.id, { onDelete: 'restrict' }),
+    status: text('status').notNull().default('pending'),
+    amountCents: integer('amount_cents').notNull(),
+    platformFeeCents: integer('platform_fee_cents').notNull().default(0),
+    currency: text('currency').notNull().default('usd'),
+    stripeCheckoutId: text('stripe_checkout_id').unique(),
+    stripeSubscriptionId: text('stripe_subscription_id').unique(),
+    accessUntil: timestamp('access_until', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('purchases_viewer_status_idx').on(t.viewerId, t.status),
+    index('purchases_offer_idx').on(t.offerId),
+    index('purchases_ws_created_idx').on(t.workspaceId, t.createdAt),
+  ]
+);
+
+export const donations = pgTable(
+  'donations',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    workspaceId: uuid('workspace_id')
+      .notNull()
+      .references(() => workspaces.id, { onDelete: 'cascade' }),
+    streamId: uuid('stream_id').references(() => streams.id, { onDelete: 'set null' }),
+    viewerId: uuid('viewer_id').references(() => viewers.id, { onDelete: 'set null' }),
+    amountCents: integer('amount_cents').notNull(),
+    currency: text('currency').notNull().default('usd'),
+    message: text('message'),
+    stripePaymentIntentId: text('stripe_payment_intent_id').unique(),
+    status: text('status').notNull().default('pending'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('donations_ws_created_idx').on(t.workspaceId, t.createdAt),
+    index('donations_stream_idx').on(t.streamId),
+  ]
+);
+
+export const donationLinks = pgTable(
+  'donation_links',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    workspaceId: uuid('workspace_id')
+      .notNull()
+      .references(() => workspaces.id, { onDelete: 'cascade' }),
+    provider: text('provider').notNull(),
+    label: text('label').notNull(),
+    url: text('url').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('donation_links_ws_idx').on(t.workspaceId)]
+);
+
+export const polls = pgTable(
+  'polls',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    streamId: uuid('stream_id')
+      .notNull()
+      .references(() => streams.id, { onDelete: 'cascade' }),
+    question: text('question').notNull(),
+    options: text('options').array().notNull(),
+    status: text('status').notNull().default('draft'),
+    showOnScreen: boolean('show_on_screen').notNull().default(false),
+    openedAt: timestamp('opened_at', { withTimezone: true }),
+    closedAt: timestamp('closed_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('polls_stream_idx').on(t.streamId)]
+);
+
+export const pollVotes = pgTable(
+  'poll_votes',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    pollId: uuid('poll_id')
+      .notNull()
+      .references(() => polls.id, { onDelete: 'cascade' }),
+    voterKey: text('voter_key').notNull(),
+    optionIndex: integer('option_index').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex('poll_votes_poll_voter_uidx').on(t.pollId, t.voterKey)]
+);
+
+export const clips = pgTable(
+  'clips',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    workspaceId: uuid('workspace_id')
+      .notNull()
+      .references(() => workspaces.id, { onDelete: 'cascade' }),
+    sourceMediaId: uuid('source_media_id')
+      .notNull()
+      .references(() => mediaItems.id, { onDelete: 'cascade' }),
+    outputMediaId: uuid('output_media_id').references(() => mediaItems.id, {
+      onDelete: 'set null',
+    }),
+    startSeconds: numeric('start_seconds', { precision: 10, scale: 3 }).notNull(),
+    endSeconds: numeric('end_seconds', { precision: 10, scale: 3 }).notNull(),
+    aspect: text('aspect').notNull().default('9:16'),
+    captions: boolean('captions').notNull().default(false),
+    status: text('status').notNull().default('queued'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('clips_ws_created_idx').on(t.workspaceId, t.createdAt)]
+);
+
+export const viewEvents = pgTable(
+  'view_events',
+  {
+    id: bigint('id', { mode: 'number' }).primaryKey().generatedAlwaysAsIdentity(),
+    workspaceId: uuid('workspace_id')
+      .notNull()
+      .references(() => workspaces.id, { onDelete: 'cascade' }),
+    videoId: uuid('video_id').references(() => hostedVideos.id, { onDelete: 'cascade' }),
+    streamId: uuid('stream_id').references(() => streams.id, { onDelete: 'cascade' }),
+    sessionKey: text('session_key').notNull(),
+    secondsWatched: integer('seconds_watched').notNull().default(0),
+    country: text('country'),
+    device: text('device'),
+    referrerHost: text('referrer_host'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('view_events_ws_created_idx').on(t.workspaceId, t.createdAt)]
+);
+
+export const viewDaily = pgTable('view_daily', {
+  workspaceId: uuid('workspace_id')
+    .notNull()
+    .references(() => workspaces.id, { onDelete: 'cascade' }),
+  day: date('day').notNull(),
+  videoId: uuid('video_id').references(() => hostedVideos.id, { onDelete: 'cascade' }),
+  streamId: uuid('stream_id').references(() => streams.id, { onDelete: 'cascade' }),
+  views: integer('views').notNull().default(0),
+  uniqueViewers: integer('unique_viewers').notNull().default(0),
+  watchSeconds: bigint('watch_seconds', { mode: 'number' }).notNull().default(0),
+});
+
+export const shopConnections = pgTable('shop_connections', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  workspaceId: uuid('workspace_id')
+    .notNull()
+    .unique()
+    .references(() => workspaces.id, { onDelete: 'cascade' }),
+  shopDomain: text('shop_domain').notNull(),
+  accessTokenEnc: bytea('access_token_enc').notNull(),
+  lastSyncedAt: timestamp('last_synced_at', { withTimezone: true }),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const studioSources = pgTable(
+  'studio_sources',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    roomId: uuid('room_id')
+      .notNull()
+      .references(() => studioRooms.id, { onDelete: 'cascade' }),
+    kind: text('kind').notNull(),
+    label: text('label').notNull(),
+    joinToken: text('join_token').unique(),
+    ownerUserId: uuid('owner_user_id').references(() => users.id, { onDelete: 'set null' }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('studio_sources_room_idx').on(t.roomId)]
+);
+
+export const eventPasses = pgTable(
+  'event_passes',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    workspaceId: uuid('workspace_id')
+      .notNull()
+      .references(() => workspaces.id, { onDelete: 'cascade' }),
+    startsAt: timestamp('starts_at', { withTimezone: true }).notNull(),
+    endsAt: timestamp('ends_at', { withTimezone: true }).notNull(),
+    stripePaymentIntentId: text('stripe_payment_intent_id').unique(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('event_passes_ws_ends_idx').on(t.workspaceId, t.endsAt)]
 );

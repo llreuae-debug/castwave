@@ -4,18 +4,22 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
+  BarChart3,
   Bell,
   ChevronDown,
+  Clapperboard,
   Film,
   Globe,
   HelpCircle,
   Home,
   KeyRound,
+  Layers,
   LogOut,
   Menu,
   Moon,
   PlaySquare,
   Plus,
+  Radio,
   Share2,
   Shield,
   Sparkles,
@@ -51,6 +55,12 @@ const NAV_ITEMS = [
   { href: '/studio', label: 'Instant Studio', icon: Video },
   { href: '/streams', label: 'Streams', icon: Tv },
   { href: '/content', label: 'My Content', icon: Film },
+];
+
+const PUBLISH_ITEMS = [
+  { href: '/videos', label: 'Videos', icon: Clapperboard },
+  { href: '/collections', label: 'Collections', icon: Layers },
+  { href: '/watch-pages', label: 'Watch Pages', icon: Radio },
 ];
 
 const DEST_ITEMS = [
@@ -122,8 +132,8 @@ export function AppShell({
   };
 
   const sidebarContent = (
-    <div className="flex h-full flex-col justify-between p-4">
-      <div className="space-y-6">
+    <div className="flex h-full flex-col justify-between overflow-y-auto p-4">
+      <div className="space-y-5">
         <Link href="/" className="block px-2 pt-1">
           <CastwaveLogo size={32} />
         </Link>
@@ -131,6 +141,13 @@ export function AppShell({
         <nav className="space-y-1" aria-label="Main navigation">
           {NAV_ITEMS.map(renderNavLink)}
         </nav>
+
+        <div>
+          <p className="heading-display mb-2 px-3 text-[10px] tracking-[0.16em]">Publish</p>
+          <nav className="space-y-1" aria-label="Publish">
+            {PUBLISH_ITEMS.map(renderNavLink)}
+          </nav>
+        </div>
 
         <div>
           <p className="heading-display mb-2 px-3 text-[10px] tracking-[0.16em]">Destinations</p>

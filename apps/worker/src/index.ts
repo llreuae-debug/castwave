@@ -32,6 +32,7 @@ import {
   refreshExpiringTokens,
 } from './platforms.js';
 import { pollLiveChats } from './chat.js';
+import { handleVideoPackage, rollupDailyAnalytics } from './hosting.js';
 
 loadEnv({ path: path.resolve(process.cwd(), '../../.env.local') });
 loadEnv();
@@ -631,6 +632,7 @@ async function main() {
   await boss.createQueue('stream.start');
   await boss.createQueue('relay.run');
   await boss.createQueue('tokens.refresh');
+  await boss.createQueue('video.package');
 
   await boss.work<{ mediaId: string }>('media.probe', async (jobs) => {
     for (const job of jobs) {
@@ -665,6 +667,12 @@ async function main() {
     }
   });
 
+  await boss.work<{ videoId: string }>('video.package', async (jobs) => {
+    for (const job of jobs) {
+      await handleVideoPackage(job.data.videoId);
+    }
+  });
+
   setInterval(() => {
     void schedulerTick(boss).catch((e) => console.error('[scheduler.tick]', e));
     void sweepProcessingMedia(boss).catch((e) => console.error('[sweepProcessingMedia]', e));
@@ -680,6 +688,7 @@ async function main() {
 
   setInterval(() => {
     void refreshExpiringTokens().catch((e) => console.error('[tokens.refresh]', e));
+    void rollupDailyAnalytics().catch((e) => console.error('[analytics.rollup]', e));
   }, 60 * 60_000);
 
   await schedulerTick(boss);
