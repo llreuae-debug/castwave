@@ -21,7 +21,9 @@ export async function GET(req: NextRequest) {
   const next = sanitizeNextPath(req.nextUrl.searchParams.get('next'));
   const state = crypto.randomBytes(24).toString('base64url');
   const { codeVerifier, codeChallenge } = generatePkcePair();
-  const redirectUri = `${req.nextUrl.origin}/api/auth/google/callback`;
+  const redirectUri =
+    process.env.GOOGLE_REDIRECT_URI?.trim() ||
+    `${req.nextUrl.origin}/api/auth/google/callback`;
 
   const cookieStore = await cookies();
   cookieStore.set(

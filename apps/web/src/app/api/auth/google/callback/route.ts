@@ -88,6 +88,10 @@ export async function GET(req: NextRequest) {
       return NextResponse.redirect(new URL('/auth?error=google_email_unverified', req.url));
     }
 
+    if (!process.env.DATABASE_URL) {
+      return NextResponse.redirect(new URL('/auth?error=database_not_configured', req.url));
+    }
+
     const user = await ensureUserProvisioned({
       email: profile.email,
       name: profile.name ?? null,

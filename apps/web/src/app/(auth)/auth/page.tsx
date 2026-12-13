@@ -33,6 +33,8 @@ export default function AuthPage() {
       google_oauth_cancelled: 'Google sign-in was cancelled.',
       google_oauth_state: 'Google sign-in session expired. Please try again.',
       google_email_unverified: 'Your Google account email address is not verified.',
+      database_not_configured:
+        'Google sign-in verified your account, but DATABASE_URL is not configured in production yet. Add a hosted Postgres DATABASE_URL in Vercel Environment Variables to persist accounts.',
       google_oauth_failed:
         'Could not complete Google sign-in. Verify your Google OAuth credentials and redirect URI.',
     };
