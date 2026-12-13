@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { APP_NAME } from '@/config/brand';
 import { CastwaveLogo } from '@/components/castwave-logo';
+import { CastwaveHero } from '@/components/castwave-hero';
 import { SectionHeader } from '@/components/ui/emerald';
 import { JsonLd } from '@/components/json-ld';
 
@@ -130,88 +131,36 @@ export default function LandingPage() {
         Skip to main content
       </a>
       {/* Top Nav */}
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-        <Link href="/landing">
-          <CastwaveLogo size={34} />
-        </Link>
-        <nav className="hidden items-center gap-6 text-sm text-copper-300 md:flex">
-          <a href="#features" className="hover:text-copper-100">
-            Features
-          </a>
-          <Link href="/pricing" className="hover:text-copper-100">
-            Pricing
+      <div className="bg-[#030612]/95">
+        <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+          <Link href="/landing">
+            <CastwaveLogo size={34} />
           </Link>
-          <Link href="/design" className="hover:text-copper-100">
-            Design System
-          </Link>
-        </nav>
-        <div className="flex items-center gap-3">
-          <Link href="/auth" className="emerald-pill px-4 py-2 text-xs font-medium">
-            Sign in
-          </Link>
-          <Link href="/auth" className="metal copper-pill px-5 py-2 text-xs">
-            Start Free
-          </Link>
-        </div>
-      </header>
+          <nav className="hidden items-center gap-6 text-sm text-slate-300 md:flex">
+            <a href="#features" className="transition hover:text-white">
+              Features
+            </a>
+            <Link href="/pricing" className="transition hover:text-white">
+              Pricing
+            </Link>
+            <Link href="/design" className="transition hover:text-white">
+              Design System
+            </Link>
+          </nav>
+          <div className="flex items-center gap-3">
+            <Link href="/auth" className="emerald-pill px-4 py-2 text-xs font-medium">
+              Sign in
+            </Link>
+            <Link href="/auth" className="metal copper-pill px-5 py-2 text-xs">
+              Start Free
+            </Link>
+          </div>
+        </header>
+      </div>
 
-      {/* Hero */}
+      {/* Premium Animated Hero + 3D Social Media Icon Cloud */}
       <main id="main-content">
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-12 lg:grid-cols-2 lg:py-20">
-        <div className="space-y-6">
-          <span className="emerald-pill inline-flex items-center gap-2 px-3.5 py-1 text-xs">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-live" />
-            <span>Multistreaming Studio &amp; Cloud Relay</span>
-          </span>
-          <h1 className="heading-display text-4xl leading-tight sm:text-5xl lg:text-6xl">
-            Stream Everywhere at Once
-          </h1>
-          <p className="max-w-lg text-base text-foreground/80">
-            Send one broadcast from your browser studio, OBS encoder, or uploaded video — {APP_NAME}{' '}
-            relays it simultaneously to YouTube, Facebook, Twitch, and any custom RTMP server.
-          </p>
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <Link
-              href="/auth"
-              className="metal copper-pill inline-flex items-center gap-2 px-7 py-3 text-sm"
-            >
-              <span>Start Free</span>
-              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-            </Link>
-            <Link href="/pricing" className="emerald-pill px-6 py-3 text-sm font-medium">
-              See Pricing
-            </Link>
-          </div>
-        </div>
-
-        {/* Floating Emerald & Copper Mock Composition */}
-        <div className="relative mx-auto w-full max-w-md space-y-4">
-          <div className="metal metal-card p-6">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-widest text-ink/75">
-                Instant Studio
-              </span>
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-bg-deep text-copper-300">
-                <Radio className="h-4 w-4" strokeWidth={1.5} />
-              </span>
-            </div>
-            <p className="mt-4 text-xl font-semibold text-ink">Weekly Creator Keynote</p>
-            <p className="mt-1 font-mono text-xs text-ink/80">rtmp://ingest.castwave.app · 1080p</p>
-          </div>
-
-          <div className="cream-card flex items-center justify-between p-5">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
-                Active Relay
-              </p>
-              <p className="mt-0.5 text-base font-semibold text-ink">YouTube · Twitch · Facebook</p>
-            </div>
-            <span className="metal flex h-10 w-10 items-center justify-center rounded-full text-ink">
-              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-            </span>
-          </div>
-        </div>
-      </section>
+      <CastwaveHero />
 
       {/* Supported Platforms */}
       <section className="border-y border-border bg-bg-deep/50 py-8">
