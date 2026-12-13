@@ -3,7 +3,9 @@ import path from 'node:path';
 
 const nextConfig: NextConfig = {
   transpilePackages: ['@castwave/db', '@castwave/shared'],
-  outputFileTracingRoot: path.resolve(__dirname, '../..'),
+  ...(process.env.VERCEL
+    ? { outputFileTracingRoot: path.resolve(__dirname, '../..') }
+    : {}),
   webpack(config) {
     config.resolve.extensionAlias = {
       '.js': ['.ts', '.tsx', '.js'],
