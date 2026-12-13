@@ -12,3 +12,5 @@ test-results/
 .test-sample.mp4
 *.zip
 *.log
+.vercel
+.env*
