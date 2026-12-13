@@ -63,6 +63,7 @@ export async function setLocalSessionCookie(userId: string, email: string): Prom
   cookieStore.set(LOCAL_SESSION_COOKIE, signLocalSession({ userId, email }), {
     httpOnly: true,
     sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
     path: '/',
     maxAge: 60 * 60 * 24 * 7,
   });

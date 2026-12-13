@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Mail, Loader2 } from 'lucide-react';
@@ -22,6 +22,22 @@ export default function AuthPage() {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const err = params.get('error');
+    if (!err) return;
+    const origin = window.location.origin;
+    const messages: Record<string, string> = {
+      google_not_configured: `Google OAuth is not configured yet. Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to your environment and authorize redirect URI ${origin}/api/auth/google/callback.`,
+      google_oauth_cancelled: 'Google sign-in was cancelled.',
+      google_oauth_state: 'Google sign-in session expired. Please try again.',
+      google_email_unverified: 'Your Google account email address is not verified.',
+      google_oauth_failed:
+        'Could not complete Google sign-in. Verify your Google OAuth credentials and redirect URI.',
+    };
+    setError(messages[err] ?? 'Authentication failed. Please try again.');
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -69,16 +85,21 @@ export default function AuthPage() {
 
   const handleGoogle = async () => {
     setError(null);
+    setLoading(true);
     const supabase = getSupabaseBrowserClient();
-    if (!supabase) {
-      setError('Google sign-in requires Supabase OAuth configuration.');
+    if (supabase) {
+      const { error: oauthErr } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: `${window.location.origin}/auth/callback` },
+      });
+      if (oauthErr) {
+        setError(oauthErr.message);
+        setLoading(false);
+      }
       return;
     }
-    const { error: oauthErr } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: { redirectTo: `${window.location.origin}/auth/callback` },
-    });
-    if (oauthErr) setError(oauthErr.message);
+    // Direct Google OAuth 2.0 + PKCE flow via GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET
+    window.location.href = '/api/auth/google/start';
   };
 
   return (
@@ -209,6 +230,24 @@ export default function AuthPage() {
             onClick={handleGoogle}
             className="flex items-center justify-center gap-2 rounded-full border border-ink/20 bg-white px-3 py-2 text-xs font-semibold text-ink hover:bg-ink/5"
           >
+            <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="#4285F4"
+                d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.56-5.15 3.56-8.65z"
+              />
+              <path
+                fill="#34A853"
+                d="M12 24c3.24 0 5.95-1.07 7.93-2.9l-3.87-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.95H1.29v3.09A12 12 0 0 0 12 24z"
+              />
+              <path
+                fill="#FBBC05"
+                d="M5.29 14.3a7.2 7.2 0 0 1 0-4.6V6.61H1.29a12 12 0 0 0 0 10.78l4-3.09z"
+              />
+              <path
+                fill="#EA4335"
+                d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.61l4 3.09c.94-2.84 3.59-4.95 6.71-4.95z"
+              />
+            </svg>
             <span>Google</span>
           </button>
         </div>
