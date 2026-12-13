@@ -36,12 +36,14 @@ export const metadata: Metadata = {
     description:
       'Browser studio, OBS RTMP/SRT/WHIP ingest, and scheduled pre-recorded multistreaming to YouTube, Facebook, Twitch, and Custom RTMP.',
     url: '/landing',
+    images: [{ url: '/castwave-logo.png', width: 640, height: 618, alt: `${APP_NAME} Live` }],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${APP_NAME} — Stream Everywhere at Once`,
     description:
       'Multistream from browser studio, external encoders, or pre-recorded videos to every platform at once.',
+    images: ['/castwave-logo.png'],
   },
   robots: {
     index: true,
@@ -55,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     '@type': 'Organization',
     name: APP_NAME,
     url: appUrl,
+    logo: `${appUrl}/castwave-logo.png`,
     description:
       'Cloud multistreaming SaaS for browser studio broadcasts, OBS/RTMP encoder relays, and scheduled pre-recorded streams.',
   };

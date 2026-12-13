@@ -3,41 +3,45 @@ import { APP_NAME } from '@/config/brand';
 export function CastwaveLogo({
   size = 32,
   showWordmark = true,
+  variant = 'horizontal',
   className = '',
 }: {
   size?: number;
   showWordmark?: boolean;
+  variant?: 'horizontal' | 'stacked';
   className?: string;
 }) {
-  return (
-    <span className={`inline-flex items-center gap-3 ${className}`}>
-      {/* Custom continuous-line monoline copper broadcast wave mark */}
-      <svg
-        width={size}
-        height={size}
-        viewBox="0 0 40 40"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <defs>
-          <linearGradient id="cw-copper-stroke" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#8E5D3D" />
-            <stop offset="45%" stopColor="#E9C2A0" />
-            <stop offset="100%" stopColor="#B97F58" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M10 26C6.5 22.5 6.5 16.5 10 13C13.5 9.5 19.5 9.5 23 13C26.5 16.5 26.5 22.5 23 26L20 29L17 26C14.8 23.8 14.8 20.2 17 18C19.2 15.8 22.8 15.8 25 18L31 24C34 21 34 15.5 31 12.5"
-          stroke="url(#cw-copper-stroke)"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+  if (variant === 'stacked') {
+    const height = Math.round(size * (618 / 640));
+    return (
+      <span className={`inline-flex items-center justify-center ${className}`}>
+        <img
+          src="/castwave-logo.png"
+          alt={`${APP_NAME} Live`}
+          width={size}
+          height={height}
+          className="h-auto w-auto object-contain select-none"
+          style={{ width: size, height }}
         />
-        <circle cx="20" cy="20" r="2.2" fill="url(#cw-copper-stroke)" />
-      </svg>
+      </span>
+    );
+  }
+
+  const markWidth = Math.round(size * (512 / 455));
+
+  return (
+    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+      <img
+        src="/castwave-mark.png"
+        alt={showWordmark ? '' : `${APP_NAME} logo`}
+        aria-hidden={showWordmark ? true : undefined}
+        width={markWidth}
+        height={size}
+        className="shrink-0 object-contain select-none"
+        style={{ width: markWidth, height: size }}
+      />
       {showWordmark && (
-        <span className="heading-display text-base font-normal tracking-[0.18em]">
+        <span className="heading-display text-base font-medium tracking-[0.14em]">
           {APP_NAME}
         </span>
       )}

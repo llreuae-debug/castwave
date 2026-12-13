@@ -41,6 +41,26 @@ export default function DesignShowcasePage() {
         </div>
       </header>
 
+      {/* Brand Logo */}
+      <section className="space-y-4">
+        <SectionHeader label="Brand Logo (Transparent PNG)" />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="emerald-tile flex flex-col items-center justify-center gap-3 p-6">
+            <CastwaveLogo variant="stacked" size={156} />
+            <span className="text-[11px] uppercase tracking-[0.14em] text-copper-300">
+              Full Emblem Lockup
+            </span>
+          </div>
+          <div className="emerald-tile flex flex-col items-center justify-center gap-5 p-6">
+            <CastwaveLogo size={42} />
+            <CastwaveLogo size={28} />
+            <span className="text-[11px] uppercase tracking-[0.14em] text-copper-300">
+              Horizontal Navigation Lockup
+            </span>
+          </div>
+        </div>
+      </section>
+
       {/* Liquid Glass Tabs */}
       <section className="space-y-4">
         <SectionHeader label="Liquid Glass Tabs" />

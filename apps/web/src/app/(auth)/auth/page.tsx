@@ -83,8 +83,8 @@ export default function AuthPage() {
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-4 py-10">
-      <Link href="/landing" className="mb-8">
-        <CastwaveLogo size={42} />
+      <Link href="/landing" className="mb-6">
+        <CastwaveLogo variant="stacked" size={140} />
       </Link>
 
       {/* Cream focal card on deep emerald */}
