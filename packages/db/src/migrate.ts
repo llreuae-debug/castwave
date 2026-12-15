@@ -8,7 +8,7 @@ const schemaSqlPath = path.resolve(__dirname, '../../../replica/schema.sql');
 const schemaAddonSqlPath = path.resolve(__dirname, '../schema_addon.sql');
 
 async function main() {
-  const url = process.env.DATABASE_URL;
+  const url = process.env.DATABASE_URL || process.env.POSTGRES_URL;
   if (!url) throw new Error('DATABASE_URL is not set');
 
   const sql = postgres(url, { max: 1 });

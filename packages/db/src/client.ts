@@ -12,12 +12,13 @@ const globalForDb = globalThis as unknown as {
 
 export function getSql(): SqlClient {
   if (!globalForDb.__castwaveSql) {
-    const url = process.env.DATABASE_URL;
+    const url = process.env.DATABASE_URL || process.env.POSTGRES_URL;
     if (!url) throw new Error('DATABASE_URL is not set');
     globalForDb.__castwaveSql = postgres(url, {
       max: 5,
       idle_timeout: 20,
       max_lifetime: 60 * 30,
+      prepare: false,
     });
   }
   return globalForDb.__castwaveSql;
