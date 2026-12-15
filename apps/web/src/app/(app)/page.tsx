@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { and, desc, eq, inArray } from 'drizzle-orm';
-import { streams, studioRooms, usagePeriods } from '@castwave/db';
-import { ArrowRight, Film, KeyRound, Video } from 'lucide-react';
+import { destinations, mediaItems, streams, studioRooms, usagePeriods } from '@castwave/db';
+import { ArrowRight, CheckCircle2, Circle, Film, KeyRound, Video } from 'lucide-react';
 import { forWorkspace, getDb } from '@/server/db';
 import { CopyInstantLinkButton } from '@/components/copy-instant-link';
 import { CopperMeterBar, SectionHeader } from '@/components/ui/emerald';
@@ -21,35 +21,74 @@ export default async function HomePage() {
   const now = new Date();
   const monthStart = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}-01`;
 
-  const [[instantRoom], upcomingStreams, [usage]] = await Promise.all([
-    db
-      .select({ slug: studioRooms.slug })
-      .from(studioRooms)
-      .where(and(eq(studioRooms.workspaceId, ctx.workspaceId), eq(studioRooms.isInstant, true)))
-      .limit(1),
-    db
-      .select({
-        id: streams.id,
-        title: streams.title,
-        status: streams.status,
-        scheduledAt: streams.scheduledAt,
-        quality: streams.quality,
-      })
-      .from(streams)
-      .where(
-        and(
-          eq(streams.workspaceId, ctx.workspaceId),
-          inArray(streams.status, ['scheduled', 'starting', 'live'])
+  const [[instantRoom], upcomingStreams, [usage], [destStats], [mediaStats], [streamStats]] =
+    await Promise.all([
+      db
+        .select({ slug: studioRooms.slug })
+        .from(studioRooms)
+        .where(and(eq(studioRooms.workspaceId, ctx.workspaceId), eq(studioRooms.isInstant, true)))
+        .limit(1),
+      db
+        .select({
+          id: streams.id,
+          title: streams.title,
+          status: streams.status,
+          scheduledAt: streams.scheduledAt,
+          quality: streams.quality,
+        })
+        .from(streams)
+        .where(
+          and(
+            eq(streams.workspaceId, ctx.workspaceId),
+            inArray(streams.status, ['scheduled', 'starting', 'live'])
+          )
         )
-      )
-      .orderBy(desc(streams.scheduledAt))
-      .limit(4),
-    db
-      .select({ egressBytes: usagePeriods.egressBytes })
-      .from(usagePeriods)
-      .where(and(eq(usagePeriods.workspaceId, ctx.workspaceId), eq(usagePeriods.periodStart, monthStart)))
-      .limit(1),
-  ]);
+        .orderBy(desc(streams.scheduledAt))
+        .limit(4),
+      db
+        .select({ egressBytes: usagePeriods.egressBytes })
+        .from(usagePeriods)
+        .where(
+          and(eq(usagePeriods.workspaceId, ctx.workspaceId), eq(usagePeriods.periodStart, monthStart))
+        )
+        .limit(1),
+      db
+        .select({ id: destinations.id })
+        .from(destinations)
+        .where(eq(destinations.workspaceId, ctx.workspaceId))
+        .limit(1),
+      db
+        .select({ id: mediaItems.id })
+        .from(mediaItems)
+        .where(eq(mediaItems.workspaceId, ctx.workspaceId))
+        .limit(1),
+      db
+        .select({ id: streams.id })
+        .from(streams)
+        .where(eq(streams.workspaceId, ctx.workspaceId))
+        .limit(1),
+    ]);
+
+  const checklist = [
+    {
+      label: 'Connect a social or RTMP destination',
+      done: Boolean(destStats),
+      href: '/destinations',
+      cta: 'Connect',
+    },
+    {
+      label: 'Upload a video or prepare your studio',
+      done: Boolean(mediaStats),
+      href: '/content',
+      cta: 'Upload',
+    },
+    {
+      label: 'Schedule or launch your first broadcast',
+      done: Boolean(streamStats),
+      href: '/create',
+      cta: 'Create Stream',
+    },
+  ];
 
   const appUrl = process.env.APP_URL || 'http://localhost:3000';
   const instantSlug = instantRoom?.slug ?? 'instant';
@@ -107,6 +146,36 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Guided First-Stream Checklist */}
+      {checklist.some((c) => !c.done) && (
+        <section className="space-y-3">
+          <SectionHeader label="Quick-Start Checklist" />
+          <div className="grid gap-3 md:grid-cols-3">
+            {checklist.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className="emerald-tile flex items-center justify-between gap-3 p-4 transition hover:ring-1 hover:ring-copper-300/50"
+              >
+                <div className="flex items-center gap-3">
+                  {item.done ? (
+                    <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-400" />
+                  ) : (
+                    <Circle className="h-5 w-5 shrink-0 text-copper-300/70" />
+                  )}
+                  <span className="text-xs font-medium text-foreground">{item.label}</span>
+                </div>
+                {!item.done && (
+                  <span className="emerald-pill shrink-0 px-2.5 py-1 text-[11px]">
+                    {item.cta}
+                  </span>
+                )}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* 3 Source Cards — Emerald Green Tiles */}
       <section className="space-y-4">

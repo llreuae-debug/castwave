@@ -8,6 +8,7 @@ import {
   Bell,
   ChevronDown,
   Clapperboard,
+  CreditCard,
   Film,
   Globe,
   HelpCircle,
@@ -16,10 +17,13 @@ import {
   Layers,
   LogOut,
   Menu,
+  MessageSquare,
   Moon,
   PlaySquare,
   Plus,
+  PlusCircle,
   Radio,
+  Settings,
   Share2,
   Shield,
   Sparkles,
@@ -52,10 +56,13 @@ interface AppShellProps {
 }
 
 const NAV_ITEMS = [
-  { href: '/', label: 'Home', icon: Home },
+  { href: '/', label: 'Dashboard', icon: Home },
+  { href: '/create', label: 'Create Stream', icon: PlusCircle },
   { href: '/studio', label: 'Instant Studio', icon: Video },
-  { href: '/streams', label: 'Streams', icon: Tv },
-  { href: '/content', label: 'My Content', icon: Film },
+  { href: '/streams', label: 'My Streams', icon: Tv },
+  { href: '/content', label: 'My Videos', icon: Film },
+  { href: '/chat', label: 'Live Chat', icon: MessageSquare },
+  { href: '/analytics', label: 'Analytics', icon: BarChart3 },
 ];
 
 const PUBLISH_ITEMS = [
@@ -71,8 +78,10 @@ const DEST_ITEMS = [
 ];
 
 const MGMT_ITEMS = [
-  { href: '/team', label: 'My Team', icon: Users },
+  { href: '/team', label: 'Team Management', icon: Users },
   { href: '/stream-keys', label: 'Stream Keys', icon: KeyRound },
+  { href: '/billing', label: 'Billing & Plan', icon: CreditCard },
+  { href: '/profile', label: 'Settings', icon: Settings },
   { href: '/admin', label: 'Admin Panel', icon: Shield },
 ];
 
