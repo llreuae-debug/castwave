@@ -1,7 +1,11 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { NextRequest, NextResponse } from 'next/server';
-import { getLocalUploadPath } from '@/server/storage';
+import {
+  getLocalUploadPath,
+  getVercelBlobReadResult,
+  isVercelBlobConfigured,
+} from '@/server/storage';
 
 export async function PUT(
   req: NextRequest,
@@ -30,13 +34,32 @@ export async function PUT(
 }
 
 export async function GET(
-  _req: NextRequest,
+  req: NextRequest,
   context: { params: Promise<{ key: string[] }> }
 ) {
   const { key } = await context.params;
   const storageKey = key.join('/');
   if (storageKey.includes('..')) {
     return NextResponse.json({ error: 'Invalid key' }, { status: 400 });
+  }
+
+  if (isVercelBlobConfigured()) {
+    const blobRes = await getVercelBlobReadResult(storageKey, req.headers.get('range'));
+    if (blobRes && blobRes.stream) {
+      return new NextResponse(blobRes.stream, {
+        status: blobRes.headers.get('content-range') ? 206 : 200,
+        headers: {
+          'Content-Type': blobRes.blob.contentType || 'video/mp4',
+          ...(blobRes.headers.get('content-length')
+            ? { 'Content-Length': blobRes.headers.get('content-length')! }
+            : {}),
+          ...(blobRes.headers.get('content-range')
+            ? { 'Content-Range': blobRes.headers.get('content-range')! }
+            : {}),
+          'Accept-Ranges': 'bytes',
+        },
+      });
+    }
   }
 
   const destPath = getLocalUploadPath(storageKey);

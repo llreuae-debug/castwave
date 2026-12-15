@@ -5,12 +5,16 @@ import { Readable } from 'node:stream';
 import { NextResponse } from 'next/server';
 import { eq } from 'drizzle-orm';
 import { getDb, mediaItems } from '@castwave/db';
-import { getSignedReadUrl, isR2Configured } from '@/server/storage';
+import {
+  getLocalUploadPath,
+  getSignedReadUrl,
+  getVercelBlobReadResult,
+  isR2Configured,
+  isVercelBlobConfigured,
+} from '@/server/storage';
 import { verifyAccessToken } from '@/server/video-access';
 
 export const dynamic = 'force-dynamic';
-
-const LOCAL_UPLOAD_ROOT = path.resolve(process.cwd(), '../../.uploads');
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
@@ -43,17 +47,36 @@ export async function GET(request: Request) {
     }
   }
 
-  const filePath = path.join(LOCAL_UPLOAD_ROOT, item.storageKey);
+  const contentType = item.mimeType || 'video/mp4';
+  const range = request.headers.get('range');
+
+  if (isVercelBlobConfigured()) {
+    const blobRes = await getVercelBlobReadResult(item.storageKey, range);
+    if (blobRes && blobRes.stream) {
+      const headers = new Headers();
+      headers.set('Content-Type', blobRes.blob.contentType || contentType);
+      headers.set('Accept-Ranges', 'bytes');
+      headers.set('Cache-Control', 'private, no-store');
+      const len = blobRes.headers.get('content-length');
+      const cr = blobRes.headers.get('content-range');
+      if (len) headers.set('Content-Length', len);
+      if (cr) headers.set('Content-Range', cr);
+      return new NextResponse(blobRes.stream, {
+        status: cr ? 206 : 200,
+        headers,
+      });
+    }
+  }
+
+  const filePath = getLocalUploadPath(item.storageKey);
   let stat: fs.Stats;
   try {
     stat = await fsp.stat(filePath);
   } catch {
-    return NextResponse.json({ error: 'Local media file missing' }, { status: 404 });
+    return NextResponse.json({ error: 'Media file missing' }, { status: 404 });
   }
 
   const fileSize = stat.size;
-  const contentType = item.mimeType || 'video/mp4';
-  const range = request.headers.get('range');
 
   if (range) {
     const match = /^bytes=(\d*)-(\d*)$/.exec(range);

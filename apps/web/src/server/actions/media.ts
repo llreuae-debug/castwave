@@ -170,6 +170,9 @@ export async function completeUploadAction(input: {
   mediaId: string;
   uploadId: string;
   parts?: Array<{ partNumber: number; etag: string }>;
+  durationSeconds?: number;
+  width?: number;
+  height?: number;
 }): Promise<ActionResult<MediaItemDTO>> {
   const ctx = await forWorkspace('cohost');
   const parsed = completeUploadSchema.safeParse({
@@ -197,6 +200,13 @@ export async function completeUploadAction(input: {
     parts: parsed.data.parts ?? [],
   });
 
+  const hasBrowserMetadata =
+    typeof input.durationSeconds === 'number' && Number.isFinite(input.durationSeconds);
+  const nextStatus =
+    input.uploadId === 'vercel_blob' || process.env.VERCEL || hasBrowserMetadata
+      ? 'ready'
+      : 'processing';
+
   const [updated] = await db.transaction(async (tx) => {
     await tx
       .update(workspaces)
@@ -207,7 +217,14 @@ export async function completeUploadAction(input: {
 
     return tx
       .update(mediaItems)
-      .set({ status: 'processing' })
+      .set({
+        status: nextStatus,
+        ...(hasBrowserMetadata
+          ? { durationSeconds: input.durationSeconds!.toFixed(3) }
+          : {}),
+        ...(typeof input.width === 'number' && input.width > 0 ? { width: input.width } : {}),
+        ...(typeof input.height === 'number' && input.height > 0 ? { height: input.height } : {}),
+      })
       .where(and(eq(mediaItems.id, item.id), eq(mediaItems.workspaceId, ctx.workspaceId)))
       .returning();
   });

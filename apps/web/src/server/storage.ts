@@ -1,5 +1,8 @@
 import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
+import { del, get, head } from '@vercel/blob';
+import { generateClientTokenFromReadWriteToken } from '@vercel/blob/client';
 import {
   S3Client,
   CreateMultipartUploadCommand,
@@ -11,7 +14,9 @@ import {
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 
 const PART_SIZE = 10 * 1024 * 1024; // 10 MB parts
-const LOCAL_UPLOAD_ROOT = path.resolve(process.cwd(), '../../.uploads');
+const LOCAL_UPLOAD_ROOT = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'castwave-uploads')
+  : path.resolve(process.cwd(), '../../.uploads');
 
 export function isR2Configured(): boolean {
   return Boolean(
@@ -20,6 +25,10 @@ export function isR2Configured(): boolean {
       process.env.R2_SECRET_ACCESS_KEY &&
       process.env.R2_BUCKET
   );
+}
+
+export function isVercelBlobConfigured(): boolean {
+  return Boolean(process.env.BLOB_READ_WRITE_TOKEN);
 }
 
 function getS3Client(): S3Client {
@@ -34,10 +43,12 @@ function getS3Client(): S3Client {
 }
 
 export interface MultipartInitResult {
-  mode: 'r2' | 'local';
+  mode: 'r2' | 'vercel_blob' | 'local';
   uploadId: string;
   partSize: number;
   parts: Array<{ partNumber: number; url: string }>;
+  clientToken?: string;
+  pathname?: string;
 }
 
 export async function initMultipartUpload(opts: {
@@ -75,6 +86,24 @@ export async function initMultipartUpload(opts: {
     return { mode: 'r2', uploadId, partSize: PART_SIZE, parts };
   }
 
+  if (isVercelBlobConfigured()) {
+    const clientToken = await generateClientTokenFromReadWriteToken({
+      pathname: opts.storageKey,
+      allowedContentTypes: [opts.mimeType || 'video/*', 'application/octet-stream'],
+      maximumSizeInBytes: Math.max(opts.sizeBytes + 65_536, 1024 * 1024),
+      addRandomSuffix: false,
+      allowOverwrite: true,
+    });
+    return {
+      mode: 'vercel_blob',
+      uploadId: 'vercel_blob',
+      partSize: Math.max(opts.sizeBytes, 1),
+      parts: [],
+      clientToken,
+      pathname: opts.storageKey,
+    };
+  }
+
   // Local dev storage fallback
   const targetDir = path.dirname(path.join(LOCAL_UPLOAD_ROOT, opts.storageKey));
   await fs.mkdir(targetDir, { recursive: true });
@@ -93,7 +122,7 @@ export async function completeMultipartUpload(opts: {
   uploadId: string;
   parts: Array<{ partNumber: number; etag: string }>;
 }): Promise<void> {
-  if (isR2Configured() && opts.uploadId !== 'local') {
+  if (isR2Configured() && opts.uploadId !== 'local' && opts.uploadId !== 'vercel_blob') {
     const s3 = getS3Client();
     await s3.send(
       new CompleteMultipartUploadCommand({
@@ -108,6 +137,11 @@ export async function completeMultipartUpload(opts: {
         },
       })
     );
+    return;
+  }
+
+  if (isVercelBlobConfigured() && opts.uploadId === 'vercel_blob') {
+    await head(opts.storageKey);
     return;
   }
 
@@ -130,6 +164,14 @@ export async function completeMultipartUpload(opts: {
   if (chunks.length > 0) {
     await fs.writeFile(baseFile, Buffer.concat(chunks));
   }
+}
+
+export async function getVercelBlobReadResult(storageKey: string, range?: string | null) {
+  if (!isVercelBlobConfigured()) return null;
+  return get(storageKey, {
+    access: 'private',
+    headers: range ? { Range: range } : undefined,
+  });
 }
 
 export async function getSignedReadUrl(storageKey: string): Promise<string> {
@@ -157,6 +199,10 @@ export async function deleteStoredObject(storageKey: string): Promise<void> {
         Key: storageKey,
       })
     );
+    return;
+  }
+  if (isVercelBlobConfigured()) {
+    await del(storageKey);
     return;
   }
   const baseFile = path.join(LOCAL_UPLOAD_ROOT, storageKey);
