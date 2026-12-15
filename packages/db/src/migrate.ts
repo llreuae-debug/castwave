@@ -32,6 +32,12 @@ async function main() {
     } else {
       console.log('Add-on schema already initialized.');
     }
+
+    await sql.unsafe(`
+      alter table users add column if not exists google_id text unique;
+      alter table users add column if not exists password_hash text;
+    `);
+    console.log('Verified auth columns on users table.');
   } finally {
     await sql.end();
   }

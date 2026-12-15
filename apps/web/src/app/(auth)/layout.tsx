@@ -1,4 +1,8 @@
 import type { Metadata } from 'next';
+import { redirect } from 'next/navigation';
+import { getOptionalUser } from '@/server/auth';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Sign In or Create Account',
@@ -13,6 +17,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default function AuthLayout({ children }: { children: React.ReactNode }) {
+export default async function AuthLayout({ children }: { children: React.ReactNode }) {
+  try {
+    const user = await getOptionalUser();
+    if (user) {
+      redirect('/');
+    }
+  } catch {
+    // Allow /auth to render cleanly even if DB check is transiently unavailable
+  }
   return <>{children}</>;
 }

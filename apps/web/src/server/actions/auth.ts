@@ -1,12 +1,16 @@
 'use server';
 
 import { redirect } from 'next/navigation';
+import { eq } from 'drizzle-orm';
 import { z } from 'zod';
+import { getDb, users } from '@castwave/db';
 import { createSupabaseServerClient, isSupabaseConfigured } from '@/lib/supabase/server';
 import {
   clearLocalSessionCookie,
   ensureUserProvisioned,
+  hashUserPassword,
   setLocalSessionCookie,
+  verifyUserPassword,
 } from '@/server/auth';
 
 const emailPasswordSchema = z.object({
@@ -53,12 +57,35 @@ export async function signUpAction(input: z.infer<typeof emailPasswordSchema>): 
     return { ok: true };
   }
 
-  const user = await ensureUserProvisioned({
-    email: parsed.data.email,
-    name: parsed.data.name ?? null,
-  });
-  await setLocalSessionCookie(user.id, user.email);
-  return { ok: true };
+  try {
+    const db = getDb();
+    const normalizedEmail = parsed.data.email.toLowerCase();
+    const [existing] = await db
+      .select({ id: users.id, googleId: users.googleId })
+      .from(users)
+      .where(eq(users.email, normalizedEmail))
+      .limit(1);
+
+    if (existing) {
+      return {
+        ok: false,
+        error: existing.googleId
+          ? 'An account with this email already exists via Google. Please continue with Google.'
+          : 'An account with this email already exists. Please sign in instead.',
+      };
+    }
+
+    const user = await ensureUserProvisioned({
+      email: normalizedEmail,
+      name: parsed.data.name ?? null,
+      passwordHash: hashUserPassword(parsed.data.password),
+    });
+    await setLocalSessionCookie(user.id, user.email);
+    return { ok: true };
+  } catch (err) {
+    console.error('[signUpAction]', err);
+    return { ok: false, error: 'Unable to create account right now. Please try again.' };
+  }
 }
 
 export async function signInAction(input: z.infer<typeof emailPasswordSchema>): Promise<ActionResult> {
@@ -83,11 +110,45 @@ export async function signInAction(input: z.infer<typeof emailPasswordSchema>): 
     return { ok: true };
   }
 
-  const user = await ensureUserProvisioned({
-    email: parsed.data.email,
-  });
-  await setLocalSessionCookie(user.id, user.email);
-  return { ok: true };
+  try {
+    const db = getDb();
+    const normalizedEmail = parsed.data.email.toLowerCase();
+    const [existing] = await db
+      .select({
+        id: users.id,
+        email: users.email,
+        passwordHash: users.passwordHash,
+        googleId: users.googleId,
+        deletedAt: users.deletedAt,
+      })
+      .from(users)
+      .where(eq(users.email, normalizedEmail))
+      .limit(1);
+
+    if (!existing || existing.deletedAt) {
+      return { ok: false, error: 'Invalid email or password.' };
+    }
+
+    if (!existing.passwordHash) {
+      return {
+        ok: false,
+        error: existing.googleId
+          ? 'This account uses Google Sign-In. Please click Google below.'
+          : 'Invalid email or password.',
+      };
+    }
+
+    if (!verifyUserPassword(parsed.data.password, existing.passwordHash)) {
+      return { ok: false, error: 'Invalid email or password.' };
+    }
+
+    const user = await ensureUserProvisioned({ email: existing.email });
+    await setLocalSessionCookie(user.id, user.email);
+    return { ok: true };
+  } catch (err) {
+    console.error('[signInAction]', err);
+    return { ok: false, error: 'Unable to sign in right now. Please try again.' };
+  }
 }
 
 export async function sendMagicLinkAction(
@@ -109,7 +170,14 @@ export async function sendMagicLinkAction(
     return { ok: true };
   }
 
-  // Local dev convenience: sign in directly
+  if (process.env.NODE_ENV === 'production') {
+    return {
+      ok: false,
+      error: 'Please use Google Sign-In or Email & Password to sign in.',
+    };
+  }
+
+  // Local dev convenience only
   const user = await ensureUserProvisioned({ email: parsed.data.email });
   await setLocalSessionCookie(user.id, user.email);
   return { ok: true };
@@ -121,5 +189,5 @@ export async function signOutAction(): Promise<void> {
     await supabase?.auth.signOut();
   }
   await clearLocalSessionCookie();
-  redirect('/auth');
+  redirect('/auth?signed_out=1');
 }

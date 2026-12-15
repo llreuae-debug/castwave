@@ -62,6 +62,8 @@ export const plans = pgTable('plans', {
 export const users = pgTable('users', {
   id: uuid('id').primaryKey().defaultRandom(),
   email: citext('email').notNull().unique(),
+  googleId: text('google_id').unique(),
+  passwordHash: text('password_hash'),
   name: text('name'),
   avatarUrl: text('avatar_url'),
   theme: text('theme').notNull().default('system'),

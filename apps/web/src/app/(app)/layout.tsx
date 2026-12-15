@@ -10,6 +10,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     <AppShell
       userEmail={ctx.user.email}
       userName={ctx.user.name}
+      userAvatar={ctx.user.avatarUrl}
       planCode={ctx.plan.code}
       has24x7={ctx.plan.has24x7Addon}
     >

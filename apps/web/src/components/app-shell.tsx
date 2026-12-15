@@ -45,6 +45,7 @@ import { UpgradeModal } from './upgrade-modal';
 interface AppShellProps {
   userEmail: string;
   userName: string | null;
+  userAvatar?: string | null;
   planCode: string;
   has24x7?: boolean;
   children: React.ReactNode;
@@ -78,6 +79,7 @@ const MGMT_ITEMS = [
 export function AppShell({
   userEmail,
   userName,
+  userAvatar,
   planCode,
   has24x7 = false,
   children,
@@ -425,10 +427,19 @@ export function AppShell({
                   setCreateOpen(false);
                   setNotifOpen(false);
                 }}
-                className="metal flex h-9 w-9 items-center justify-center rounded-full text-xs font-semibold text-ink"
+                className="metal flex h-9 w-9 items-center justify-center overflow-hidden rounded-full text-xs font-semibold text-ink"
                 aria-label="Account menu"
               >
-                {initials}
+                {userAvatar ? (
+                  <img
+                    src={userAvatar}
+                    alt={userName || userEmail}
+                    className="h-full w-full object-cover"
+                    referrerPolicy="no-referrer"
+                  />
+                ) : (
+                  initials
+                )}
               </button>
               {avatarOpen && (
                 <div className="absolute right-0 mt-2 w-56 rounded-2xl border border-border bg-card p-1.5 shadow-2xl">

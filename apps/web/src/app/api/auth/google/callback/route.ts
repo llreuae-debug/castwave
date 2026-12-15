@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import { cookies } from 'next/headers';
 import { NextRequest, NextResponse } from 'next/server';
 import { ensureUserProvisioned, setLocalSessionCookie } from '@/server/auth';
@@ -43,7 +44,9 @@ export async function GET(req: NextRequest) {
     return NextResponse.redirect(new URL('/auth?error=google_oauth_failed', req.url));
   }
 
-  if (!saved.state || saved.state !== state) {
+  const a = Buffer.from(saved.state || '');
+  const b = Buffer.from(state);
+  if (!saved.state || a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
     return NextResponse.redirect(new URL('/auth?error=google_oauth_state', req.url));
   }
 
@@ -79,9 +82,11 @@ export async function GET(req: NextRequest) {
     }
 
     const profile = (await userRes.json()) as {
+      sub?: string;
       email?: string;
       email_verified?: boolean;
       name?: string;
+      picture?: string;
     };
 
     if (!profile.email || profile.email_verified === false) {
@@ -95,11 +100,14 @@ export async function GET(req: NextRequest) {
     const user = await ensureUserProvisioned({
       email: profile.email,
       name: profile.name ?? null,
+      googleId: profile.sub ?? null,
+      avatarUrl: profile.picture ?? null,
     });
     await setLocalSessionCookie(user.id, user.email);
 
     return NextResponse.redirect(new URL(sanitizeNextPath(saved.next), req.url));
-  } catch {
+  } catch (err) {
+    console.error('[google-oauth-callback]', err);
     return NextResponse.redirect(new URL('/auth?error=google_oauth_failed', req.url));
   }
 }
