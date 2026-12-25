@@ -10,8 +10,9 @@ import { StatusBadge } from '@/components/status-badge';
 export const metadata: Metadata = {
   title: 'Design System',
   description:
-    'Castwave Emerald & Copper design tokens, Helvetica typography hierarchy, brushed metal cards, and Liquid Glass Tabs.',
+    'Cast Wave Live Emerald & Copper design tokens, Helvetica typography hierarchy, brushed metal cards, and Liquid Glass Tabs.',
   alternates: { canonical: '/design' },
+  robots: { index: false },
 };
 
 export default function DesignShowcasePage() {

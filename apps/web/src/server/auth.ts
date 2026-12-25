@@ -1,6 +1,5 @@
 import crypto from 'node:crypto';
 import { cookies } from 'next/headers';
-import { redirect } from 'next/navigation';
 import { eq, or } from 'drizzle-orm';
 import {
   getDb,
@@ -261,49 +260,65 @@ export async function ensureUserProvisioned(opts: {
   });
 }
 
+export async function getDefaultOpenUser(): Promise<AuthUser> {
+  return ensureUserProvisioned({
+    email: 'creator@castwave.tech',
+    name: 'Creator',
+  });
+}
+
 export async function getOptionalUser(): Promise<AuthUser | null> {
   if (isSupabaseConfigured()) {
     const supabase = await createSupabaseServerClient();
-    if (!supabase) return null;
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    if (!user || !user.email) return null;
-    return ensureUserProvisioned({
-      userId: user.id,
-      email: user.email,
-      name: (user.user_metadata?.full_name as string | undefined) ?? null,
-    });
+    if (supabase) {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (user?.email) {
+        return ensureUserProvisioned({
+          userId: user.id,
+          email: user.email,
+          name: (user.user_metadata?.full_name as string | undefined) ?? null,
+        });
+      }
+    }
   }
 
   const cookieStore = await cookies();
   const raw = cookieStore.get(LOCAL_SESSION_COOKIE)?.value;
-  if (!raw) return null;
-  const parsed = verifyLocalSession(raw);
-  if (!parsed) return null;
+  if (raw) {
+    const parsed = verifyLocalSession(raw);
+    if (parsed) {
+      const db = getDb();
+      const [userRow] = await db
+        .select()
+        .from(users)
+        .where(eq(users.id, parsed.userId))
+        .limit(1);
 
-  const db = getDb();
-  const [userRow] = await db
-    .select()
-    .from(users)
-    .where(eq(users.id, parsed.userId))
-    .limit(1);
+      if (userRow && !userRow.deletedAt) {
+        return {
+          id: userRow.id,
+          email: userRow.email,
+          name: userRow.name,
+          avatarUrl: userRow.avatarUrl,
+          googleId: userRow.googleId,
+          defaultWorkspaceId: userRow.defaultWorkspaceId,
+        };
+      }
+    }
+  }
 
-  if (!userRow || userRow.deletedAt) return null;
-  return {
-    id: userRow.id,
-    email: userRow.email,
-    name: userRow.name,
-    avatarUrl: userRow.avatarUrl,
-    googleId: userRow.googleId,
-    defaultWorkspaceId: userRow.defaultWorkspaceId,
-  };
+  // Open access (no login gate): auto-provision default creator workspace
+  return getDefaultOpenUser();
 }
 
 export async function requireUser(): Promise<AuthUser> {
+  return getDefaultOpenUserIfNeeded();
+}
+
+async function getDefaultOpenUserIfNeeded(): Promise<AuthUser> {
   const user = await getOptionalUser();
-  if (!user) {
-    redirect('/auth');
-  }
-  return user;
+  if (user) return user;
+  return getDefaultOpenUser();
 }

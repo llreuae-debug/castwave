@@ -1,24 +1,49 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Check, Sparkles } from 'lucide-react';
-import { CastwaveLogo } from '@/components/castwave-logo';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { JsonLd } from '@/components/json-ld';
+import { PublicFooter, PublicHeader } from '@/components/public-layout';
+import { formatGb, formatMinutes, PUBLIC_PLANS, type PublicPlan } from '@/config/public-plans';
+import { ORGANIZATION_ID, pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Pricing & Plans',
+export const metadata = pageMetadata({
+  title: 'Multistreaming Pricing and Plans',
   description:
-    'Compare Castwave Free, Basic, Standard, Professional, and Enterprise multistreaming plans, destination limits, storage, and add-ons.',
-  alternates: { canonical: '/pricing' },
-  openGraph: {
-    title: 'Pricing & Plans | Castwave',
-    description:
-      'Transparent multistreaming pricing starting at $0/month. Scale destinations, 1080p quality, seats, and storage anytime.',
-    url: '/pricing',
-  },
-};
+    'Compare Cast Wave Live plans from $0 to $99 a month: destinations, video quality, storage, stream length, studio guests and team seats side by side.',
+  path: '/pricing',
+});
 
-const PUBLIC_PLANS = [
+const PRICING_FAQS = [
+  {
+    q: 'Is Cast Wave Live free to use?',
+    a: 'Yes. The Free plan costs $0 and includes 2 destinations per stream, 720p output, 1 GB of storage, pre-recorded streams up to 15 minutes, and live sessions up to 1 hour.',
+  },
+  {
+    q: 'Which plan do I need for 1080p streaming?',
+    a: 'Standard, at $39 per month or $374 per year, is the lowest plan with 1080p output. Free and Basic stream at up to 720p.',
+  },
+  {
+    q: 'How much does yearly billing save?',
+    a: 'Yearly billing costs about 20% less than paying monthly. Basic, for example, is $144 per year instead of $180.',
+  },
+];
+
+const COMPARISON_ROWS: Array<{ label: string; value: (plan: PublicPlan) => string }> = [
+  { label: 'Monthly price', value: (p) => `$${p.monthUsd}` },
+  { label: 'Yearly price', value: (p) => `$${p.yearUsd}` },
+  { label: 'Destinations per stream', value: (p) => String(p.destinations) },
+  { label: 'Maximum quality', value: (p) => `${p.maxHeight}p` },
+  { label: 'Pre-recorded stream length', value: (p) => formatMinutes(p.prerecordedMinutes) },
+  { label: 'Live session length', value: (p) => formatMinutes(p.liveMinutes) },
+  { label: 'Storage', value: (p) => formatGb(p.storageGb) },
+  { label: 'Monthly bandwidth', value: (p) => formatGb(p.bandwidthGb) },
+  { label: 'Stream keys', value: (p) => String(p.streamKeys) },
+  { label: 'Studio guests', value: (p) => String(p.guests) },
+  { label: 'Team seats', value: (p) => String(p.seats) },
+  { label: 'Encoder protocols', value: (p) => p.ingest },
+];
+
+const PLAN_CARDS = [
   {
     code: 'free',
     name: 'Free',
@@ -56,12 +81,12 @@ export default function PublicPricingPage() {
   const offerSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: 'Castwave Multistreaming',
-    provider: { '@type': 'Organization', name: 'Castwave' },
+    name: 'Cast Wave Live Multistreaming',
+    provider: { '@id': ORGANIZATION_ID },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Castwave Plans',
-      itemListElement: PUBLIC_PLANS.map((p) => ({
+      name: 'Cast Wave Live Plans',
+      itemListElement: PLAN_CARDS.map((p) => ({
         '@type': 'Offer',
         name: `${p.name} Plan`,
         price: p.price.replace('$', ''),
@@ -70,22 +95,21 @@ export default function PublicPricingPage() {
     },
   };
 
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: PRICING_FAQS.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: { '@type': 'Answer', text: faq.a },
+    })),
+  };
+
   return (
     <div className="min-h-screen px-6 py-8">
       <JsonLd data={offerSchema} />
-      <header className="mx-auto flex max-w-6xl items-center justify-between pb-10">
-        <Link href="/landing">
-          <CastwaveLogo size={32} />
-        </Link>
-        <div className="flex items-center gap-3">
-          <Link href="/auth" className="emerald-pill px-4 py-2 text-xs font-medium">
-            Sign in
-          </Link>
-          <Link href="/auth" className="metal copper-pill px-5 py-2 text-xs">
-            Start Free
-          </Link>
-        </div>
-      </header>
+      <JsonLd data={faqSchema} />
+      <PublicHeader />
 
       <main id="main-content" className="mx-auto max-w-6xl space-y-10">
         <Breadcrumbs
@@ -102,7 +126,7 @@ export default function PublicPricingPage() {
         </div>
 
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-5">
-          {PUBLIC_PLANS.map((p) => (
+          {PLAN_CARDS.map((p) => (
             <div
               key={p.code}
               className={`flex flex-col justify-between p-6 ${
@@ -155,7 +179,7 @@ export default function PublicPricingPage() {
               </div>
 
               <Link
-                href="/auth"
+                href="/"
                 className={`mt-6 block w-full py-2.5 text-center text-xs font-semibold ${
                   p.recommended ? 'emerald-pill' : 'metal copper-pill'
                 }`}
@@ -165,7 +189,44 @@ export default function PublicPricingPage() {
             </div>
           ))}
         </div>
+
+        <section className="space-y-4">
+          <h2 className="heading-display text-2xl">Compare plan limits</h2>
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Plan comparison">
+            <table className="w-full min-w-[760px] text-left text-xs">
+              <thead>
+                <tr className="border-b border-border">
+                  <th scope="col" className="p-3">Limit</th>
+                  {PUBLIC_PLANS.map((plan) => (
+                    <th key={plan.code} scope="col" className="p-3">{plan.name}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {COMPARISON_ROWS.map((row) => (
+                  <tr key={row.label} className="border-b border-border">
+                    <th scope="row" className="p-3 font-medium">{row.label}</th>
+                    {PUBLIC_PLANS.map((plan) => (
+                      <td key={plan.code} className="p-3 text-muted-foreground">{row.value(plan)}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="max-w-3xl space-y-4">
+          <h2 className="heading-display text-2xl">Pricing questions</h2>
+          {PRICING_FAQS.map((faq) => (
+            <div key={faq.q}>
+              <h3 className="text-base font-medium">{faq.q}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{faq.a}</p>
+            </div>
+          ))}
+        </section>
       </main>
+      <PublicFooter />
     </div>
   );
 }

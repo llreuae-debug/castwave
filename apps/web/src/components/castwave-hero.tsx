@@ -137,7 +137,7 @@ export function CastwaveHero() {
           <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-3.5 pt-2">
             <motion.div whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }} whileTap={{ scale: 0.98 }}>
               <Link
-                href="/auth"
+                href="/"
                 className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-sky-500 via-indigo-500 to-fuchsia-500 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_0_32px_rgba(99,102,241,0.45)] transition hover:shadow-[0_0_42px_rgba(217,70,239,0.55)]"
               >
                 <span>Start Streaming Free</span>
@@ -167,7 +167,7 @@ export function CastwaveHero() {
           </motion.div>
         </motion.div>
 
-        {/* Right Column: Interactive 3D Social Cloud + Central Cast Wave Control Panel */}
+        {/* Right Column: Interactive 3D Social Cloud + Central Cast Wave Live Control Panel */}
         <motion.div
           style={{ y: visualY }}
           initial={{ opacity: 0, scale: prefersReducedMotion ? 1 : 0.95 }}
@@ -200,7 +200,7 @@ export function CastwaveHero() {
                   <Radio className="h-4 w-4" />
                 </span>
                 <div>
-                  <p className="text-xs font-semibold text-white">Cast Wave Cloud Relay</p>
+                  <p className="text-xs font-semibold text-white">Cast Wave Live Cloud Relay</p>
                   <p className="text-[11px] text-slate-400">One ingest → simultaneous fan-out</p>
                 </div>
               </div>

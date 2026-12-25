@@ -17,7 +17,6 @@ import {
   Home,
   KeyRound,
   Layers,
-  LogOut,
   Menu,
   MessageSquare,
   Moon,
@@ -39,7 +38,6 @@ import {
 import { cn } from '@/lib/utils';
 import { CastwaveLogo } from './castwave-logo';
 import { useTheme } from './theme-provider';
-import { signOutAction } from '@/server/actions/auth';
 import {
   listNotificationsAction,
   markAllNotificationsReadAction,
@@ -512,15 +510,13 @@ export function AppShell({
                   >
                     Design System
                   </Link>
-                  <form action={signOutAction}>
-                    <button
-                      type="submit"
-                      className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-destructive hover:bg-muted"
-                    >
-                      <LogOut className="h-4 w-4" strokeWidth={1.5} />
-                      <span>Sign out</span>
-                    </button>
-                  </form>
+                  <Link
+                    href="/landing"
+                    onClick={() => setAvatarOpen(false)}
+                    className="block rounded-xl px-3 py-2 text-sm text-copper-300 hover:bg-muted"
+                  >
+                    Public Landing
+                  </Link>
                 </div>
               )}
             </div>

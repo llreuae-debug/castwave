@@ -6,9 +6,9 @@ import { ChevronDown, Menu, X } from 'lucide-react';
 import { CastwaveLogo } from '@/components/castwave-logo';
 
 const PRODUCT_LINKS = [
-  { label: 'Multistreaming', href: '#features', desc: 'Broadcast to all channels simultaneously' },
-  { label: 'Instant Live Studio', href: '#showcase', desc: 'Browser studio with guests & scenes' },
-  { label: 'Pre-recorded Streaming', href: '#features', desc: 'Upload MP4/MOV/WebM & stream as live' },
+  { label: 'Multistreaming', href: '/help/multistream-to-youtube-facebook-twitch', desc: 'Broadcast to all channels simultaneously' },
+  { label: 'Instant Live Studio', href: '/help/browser-live-studio-with-guests', desc: 'Browser studio with guests & scenes' },
+  { label: 'Pre-recorded Streaming', href: '/help/schedule-pre-recorded-live-stream', desc: 'Upload MP4/MOV/WebM & stream as live' },
   { label: 'Watch Pages & Hosting', href: '#showcase', desc: 'Ad-free branded watch pages & embeds' },
 ];
 
@@ -56,7 +56,7 @@ export function CastwaveNav() {
               <div className="absolute left-0 top-full pt-2">
                 <div className="w-72 rounded-2xl border border-white/15 bg-[#070d22]/95 p-2 shadow-2xl backdrop-blur-xl">
                   {PRODUCT_LINKS.map((item) => (
-                    <a
+                    <Link
                       key={item.label}
                       href={item.href}
                       onClick={() => setProductOpen(false)}
@@ -64,7 +64,7 @@ export function CastwaveNav() {
                     >
                       <p className="text-xs font-semibold text-white">{item.label}</p>
                       <p className="mt-0.5 text-[11px] text-slate-400">{item.desc}</p>
-                    </a>
+                    </Link>
                   ))}
                 </div>
               </div>
@@ -80,23 +80,17 @@ export function CastwaveNav() {
           <Link href="/pricing" className="py-1.5 transition hover:text-white">
             Pricing
           </Link>
-          <a href="#faq" className="py-1.5 transition hover:text-white">
-            Resources
-          </a>
+          <Link href="/help" className="py-1.5 transition hover:text-white">
+            Help
+          </Link>
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
           <Link
-            href="/auth"
-            className="rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-slate-200 transition hover:border-white/30 hover:text-white"
-          >
-            Log in
-          </Link>
-          <Link
-            href="/auth"
+            href="/"
             className="rounded-full bg-gradient-to-r from-sky-500 via-indigo-500 to-fuchsia-500 px-5 py-2 text-xs font-semibold text-white shadow-[0_0_24px_rgba(56,189,248,0.35)] transition hover:brightness-110"
           >
-            Start Free
+            Open Studio
           </Link>
         </div>
 
@@ -123,21 +117,16 @@ export function CastwaveNav() {
             <Link href="/pricing" onClick={() => setMobileOpen(false)} className="py-1">
               Pricing
             </Link>
-            <a href="#faq" onClick={() => setMobileOpen(false)} className="py-1">
-              Resources &amp; FAQ
-            </a>
-            <div className="mt-2 grid grid-cols-2 gap-2.5 border-t border-white/10 pt-3">
+            <Link href="/help" onClick={() => setMobileOpen(false)} className="py-1">
+              Help
+            </Link>
+            <div className="mt-2 border-t border-white/10 pt-3">
               <Link
-                href="/auth"
-                className="rounded-full border border-white/15 py-2.5 text-center text-xs font-medium text-white"
+                href="/"
+                onClick={() => setMobileOpen(false)}
+                className="block rounded-full bg-gradient-to-r from-sky-500 via-indigo-500 to-fuchsia-500 py-2.5 text-center text-xs font-semibold text-white"
               >
-                Log in
-              </Link>
-              <Link
-                href="/auth"
-                className="rounded-full bg-gradient-to-r from-sky-500 via-indigo-500 to-fuchsia-500 py-2.5 text-center text-xs font-semibold text-white"
-              >
-                Start Free
+                Open Studio
               </Link>
             </div>
           </nav>

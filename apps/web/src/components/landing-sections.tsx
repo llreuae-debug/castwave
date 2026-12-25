@@ -42,64 +42,64 @@ const FEATURES = [
     title: 'Multistreaming',
     desc: 'Broadcast to multiple social platforms simultaneously from a single dashboard.',
     icon: Radio,
-    href: '/destinations',
-    cta: 'Connect Destinations',
+    href: '/help/multistream-to-youtube-facebook-twitch',
+    cta: 'How multistreaming works',
   },
   {
     num: '02',
     title: 'Live Studio',
     desc: 'Browser-based studio with camera, mic, screen sharing, remote guests, and overlays.',
     icon: Video,
-    href: '/studio',
-    cta: 'Open Live Studio',
+    href: '/help/browser-live-studio-with-guests',
+    cta: 'How the studio works',
   },
   {
     num: '03',
     title: 'Pre-recorded Streaming',
     desc: 'Upload MP4, MOV, or WebM videos and stream them seamlessly as live broadcasts.',
     icon: Film,
-    href: '/streams/new',
-    cta: 'Schedule Video',
+    href: '/help/schedule-pre-recorded-live-stream',
+    cta: 'How to stream a video',
   },
   {
     num: '04',
     title: 'Smart Scheduling',
     desc: 'Plan broadcasts in advance across timezones with automated cloud execution.',
     icon: CalendarClock,
-    href: '/streams',
-    cta: 'View Schedule',
+    href: '/help/schedule-pre-recorded-live-stream',
+    cta: 'How scheduling works',
   },
   {
     num: '05',
     title: 'External Encoder',
     desc: 'Connect OBS, Streamlabs, vMix, and Wirecast via RTMP, RTMPS, SRT, or WHIP.',
     icon: KeyRound,
-    href: '/stream-keys',
-    cta: 'Get Stream Keys',
+    href: '/help/stream-with-obs',
+    cta: 'How to set up OBS',
   },
   {
     num: '06',
     title: 'Unified Live Chat',
     desc: 'Read, search, pin, and moderate audience messages across platforms in one hub.',
     icon: MessageSquare,
-    href: '/chat',
-    cta: 'Open Live Chat',
+    href: '/auth',
+    cta: 'Try live chat free',
   },
   {
     num: '07',
     title: 'Analytics',
     desc: 'Track broadcasts, watch time, viewer counts, and destination delivery reliability.',
     icon: BarChart3,
-    href: '/analytics',
-    cta: 'View Analytics',
+    href: '/pricing',
+    cta: 'Compare plans',
   },
   {
     num: '08',
     title: 'Stream Branding',
     desc: 'Customize logos, lower thirds, tickers, players, and branded watch pages.',
     icon: Palette,
-    href: '/watch-pages',
-    cta: 'Customize Branding',
+    href: '/auth',
+    cta: 'Create a watch page',
   },
 ];
 
@@ -198,8 +198,10 @@ const PLANS = [
 
 export function LandingSections({
   faqs,
+  contactEmail,
 }: {
   faqs: Array<{ q: string; a: string }>;
+  contactEmail: string | null;
 }) {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const [showcaseTab, setShowcaseTab] = useState('dashboard');
@@ -254,10 +256,10 @@ export function LandingSections({
             </h2>
           </div>
           <Link
-            href="/create"
+            href="/help"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-300 hover:text-sky-200"
           >
-            <span>Open Create Stream Hub</span>
+            <span>Read the guides</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -275,7 +277,7 @@ export function LandingSections({
                     <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/15 text-sky-300">
                       <Icon className="h-5 w-5" strokeWidth={1.6} />
                     </span>
-                    <span className="font-mono text-xs text-slate-500">{f.num}</span>
+                    <span className="font-mono text-xs text-slate-400">{f.num}</span>
                   </div>
                   <h3 className="text-base font-semibold text-white">{f.title}</h3>
                   <p className="text-xs leading-relaxed text-slate-300">{f.desc}</p>
@@ -319,7 +321,7 @@ export function LandingSections({
             {
               step: '03 — BROADCAST',
               title: 'Go live across every channel',
-              desc: 'Cast Wave relays your single stream simultaneously and tracks live chat, watch pages, and analytics.',
+              desc: 'Cast Wave Live relays your single stream simultaneously and tracks live chat, watch pages, and analytics.',
             },
           ].map((item) => (
             <div
@@ -341,7 +343,7 @@ export function LandingSections({
             Interactive Product Tour
           </p>
           <h2 className="mt-2 text-3xl font-bold tracking-[-0.02em] sm:text-4xl">
-            Explore the Cast Wave Workspace
+            Explore the Cast Wave Live Workspace
           </h2>
         </div>
 
@@ -370,7 +372,7 @@ export function LandingSections({
             </ul>
             <div className="pt-2">
               <Link
-                href="/auth"
+                href="/"
                 className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-slate-950 transition hover:bg-slate-200"
               >
                 <span>Try {activeShowcase.label} Free</span>
@@ -498,7 +500,7 @@ export function LandingSections({
                 </div>
 
                 <Link
-                  href="/auth"
+                  href="/"
                   className={`mt-6 block rounded-full py-2.5 text-center text-xs font-semibold transition ${
                     plan.recommended
                       ? 'bg-gradient-to-r from-sky-500 to-fuchsia-500 text-white hover:brightness-110'
@@ -558,6 +560,7 @@ export function LandingSections({
                   type="button"
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
                   aria-expanded={isOpen}
+                  aria-controls={`faq-answer-${idx}`}
                   className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-medium text-white"
                 >
                   <span>{item.q}</span>
@@ -567,11 +570,14 @@ export function LandingSections({
                     }`}
                   />
                 </button>
-                {isOpen && (
-                  <div className="border-t border-white/10 px-5 py-3.5 text-xs leading-relaxed text-slate-300">
-                    {item.a}
-                  </div>
-                )}
+                {/* Always rendered so crawlers can read closed answers */}
+                <div
+                  id={`faq-answer-${idx}`}
+                  hidden={!isOpen}
+                  className="border-t border-white/10 px-5 py-3.5 text-xs leading-relaxed text-slate-300"
+                >
+                  {item.a}
+                </div>
               </div>
             );
           })}
@@ -589,7 +595,7 @@ export function LandingSections({
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
             <Link
-              href="/auth"
+              href="/"
               className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-sky-500 via-indigo-500 to-fuchsia-500 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_0_32px_rgba(99,102,241,0.45)] transition hover:brightness-110"
             >
               <span>Start Streaming Free</span>
@@ -645,10 +651,10 @@ export function LandingSections({
             <div className="space-y-2.5">
               <p className="font-semibold text-white">Product</p>
               <ul className="space-y-2 text-slate-400">
-                <li><a href="#features" className="hover:text-white">Multistreaming</a></li>
-                <li><Link href="/studio" className="hover:text-white">Live Studio</Link></li>
-                <li><Link href="/streams/new" className="hover:text-white">Pre-recorded</Link></li>
-                <li><Link href="/analytics" className="hover:text-white">Analytics</Link></li>
+                <li><Link href="/help/multistream-to-youtube-facebook-twitch" className="hover:text-white">Multistreaming</Link></li>
+                <li><Link href="/help/browser-live-studio-with-guests" className="hover:text-white">Live Studio</Link></li>
+                <li><Link href="/help/schedule-pre-recorded-live-stream" className="hover:text-white">Pre-recorded</Link></li>
+                <li><Link href="/help/stream-with-obs" className="hover:text-white">OBS &amp; Encoders</Link></li>
               </ul>
             </div>
             <div className="space-y-2.5">
@@ -664,13 +670,19 @@ export function LandingSections({
               <p className="font-semibold text-white">Resources</p>
               <ul className="space-y-2 text-slate-400">
                 <li><Link href="/help" className="hover:text-white">Help Center</Link></li>
-                <li><Link href="/design" className="hover:text-white">Design System</Link></li>
                 <li><a href="#faq" className="hover:text-white">FAQ</a></li>
               </ul>
             </div>
             <div className="space-y-2.5">
               <p className="font-semibold text-white">Company</p>
               <ul className="space-y-2 text-slate-400">
+                <li><Link href="/about" className="hover:text-white">About</Link></li>
+                {contactEmail && (
+                  <>
+                    <li><Link href="/contact" className="hover:text-white">Contact</Link></li>
+                    <li><a href={`mailto:${contactEmail}`} className="hover:text-white">Email support</a></li>
+                  </>
+                )}
                 <li><Link href="/pricing" className="hover:text-white">Pricing</Link></li>
                 <li><Link href="/privacy" className="hover:text-white">Privacy Policy</Link></li>
                 <li><Link href="/terms" className="hover:text-white">Terms of Service</Link></li>
@@ -679,7 +691,7 @@ export function LandingSections({
           </div>
         </div>
 
-        <div className="mx-auto mt-10 flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-500">
+        <div className="mx-auto mt-10 flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-400">
           <p>© {new Date().getFullYear()} Cast Wave Live. All rights reserved.</p>
           <p className="inline-flex items-center gap-1.5">
             <Tv className="h-3.5 w-3.5 text-sky-400" />
