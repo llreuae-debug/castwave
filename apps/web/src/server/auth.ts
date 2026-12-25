@@ -261,10 +261,51 @@ export async function ensureUserProvisioned(opts: {
 }
 
 export async function getDefaultOpenUser(): Promise<AuthUser> {
-  return ensureUserProvisioned({
-    email: 'creator@castwave.tech',
-    name: 'Creator',
-  });
+  const email = 'creator@castwave.tech';
+  const db = getDb();
+  const [existing] = await db
+    .select()
+    .from(users)
+    .where(eq(users.email, email))
+    .limit(1);
+
+  if (existing && !existing.deletedAt && existing.defaultWorkspaceId) {
+    return {
+      id: existing.id,
+      email: existing.email,
+      name: existing.name,
+      avatarUrl: existing.avatarUrl,
+      googleId: existing.googleId,
+      defaultWorkspaceId: existing.defaultWorkspaceId,
+    };
+  }
+
+  try {
+    return await ensureUserProvisioned({
+      email,
+      name: 'Creator',
+    });
+  } catch (err) {
+    const code = (err as { code?: string } | null)?.code;
+    if (code === '23505') {
+      const [raced] = await db
+        .select()
+        .from(users)
+        .where(eq(users.email, email))
+        .limit(1);
+      if (raced && !raced.deletedAt) {
+        return {
+          id: raced.id,
+          email: raced.email,
+          name: raced.name,
+          avatarUrl: raced.avatarUrl,
+          googleId: raced.googleId,
+          defaultWorkspaceId: raced.defaultWorkspaceId,
+        };
+      }
+    }
+    throw err;
+  }
 }
 
 export async function getOptionalUser(): Promise<AuthUser | null> {
