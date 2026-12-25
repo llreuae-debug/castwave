@@ -26,18 +26,18 @@ export function CastwaveNav() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
+      className={`sticky top-0 z-50 transition-all duration-200 ${
         scrolled
-          ? 'border-b border-white/10 bg-[#040714]/80 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.35)]'
-          : 'bg-[#030612]/90 backdrop-blur-md'
+          ? 'border-b border-[#eeeeee] bg-white/85 backdrop-blur-md shadow-[var(--shadow-2)]'
+          : 'bg-white/95 backdrop-blur-sm'
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <div className="mx-auto flex max-w-[1400px] items-center justify-between px-4 py-4 sm:px-8">
         <Link href="/landing" className="shrink-0">
           <CastwaveLogo size={32} />
         </Link>
 
-        <nav className="hidden items-center gap-7 text-sm text-slate-300 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-8 text-sm font-medium text-[#707070] lg:flex" aria-label="Primary">
           <div
             className="relative"
             onMouseEnter={() => setProductOpen(true)}
@@ -47,23 +47,23 @@ export function CastwaveNav() {
               type="button"
               onClick={() => setProductOpen((v) => !v)}
               aria-expanded={productOpen}
-              className="inline-flex items-center gap-1 py-1.5 transition hover:text-white"
+              className="inline-flex items-center gap-1 py-1.5 transition hover:text-[#4063f4]"
             >
               <span>Product</span>
               <ChevronDown className={`h-3.5 w-3.5 transition-transform ${productOpen ? 'rotate-180' : ''}`} />
             </button>
             {productOpen && (
               <div className="absolute left-0 top-full pt-2">
-                <div className="w-72 rounded-2xl border border-white/15 bg-[#070d22]/95 p-2 shadow-2xl backdrop-blur-xl">
+                <div className="w-72 rounded-2xl border border-[#eeeeee] bg-white/95 p-2 shadow-[var(--shadow-5)] backdrop-blur-lg">
                   {PRODUCT_LINKS.map((item) => (
                     <Link
                       key={item.label}
                       href={item.href}
                       onClick={() => setProductOpen(false)}
-                      className="block rounded-xl px-3.5 py-2.5 transition hover:bg-white/[0.06]"
+                      className="block rounded-xl px-3.5 py-2.5 transition hover:bg-[#f8f8f8]"
                     >
-                      <p className="text-xs font-semibold text-white">{item.label}</p>
-                      <p className="mt-0.5 text-[11px] text-slate-400">{item.desc}</p>
+                      <p className="text-xs font-semibold text-[#222222]">{item.label}</p>
+                      <p className="mt-0.5 text-[11px] text-[#707070]">{item.desc}</p>
                     </Link>
                   ))}
                 </div>
@@ -71,16 +71,16 @@ export function CastwaveNav() {
             )}
           </div>
 
-          <a href="#features" className="py-1.5 transition hover:text-white">
+          <a href="#features" className="py-1.5 transition hover:text-[#4063f4]">
             Features
           </a>
-          <a href="#solutions" className="py-1.5 transition hover:text-white">
+          <a href="#solutions" className="py-1.5 transition hover:text-[#4063f4]">
             Solutions
           </a>
-          <Link href="/pricing" className="py-1.5 transition hover:text-white">
+          <Link href="/pricing" className="py-1.5 transition hover:text-[#4063f4]">
             Pricing
           </Link>
-          <Link href="/help" className="py-1.5 transition hover:text-white">
+          <Link href="/help" className="py-1.5 transition hover:text-[#4063f4]">
             Help
           </Link>
         </nav>
@@ -88,7 +88,7 @@ export function CastwaveNav() {
         <div className="hidden items-center gap-3 lg:flex">
           <Link
             href="/"
-            className="rounded-full bg-gradient-to-r from-sky-500 via-indigo-500 to-fuchsia-500 px-5 py-2 text-xs font-semibold text-white shadow-[0_0_24px_rgba(56,189,248,0.35)] transition hover:brightness-110"
+            className="btn btn-primary h-10 px-6 text-sm font-semibold"
           >
             Open Studio
           </Link>
@@ -99,15 +99,15 @@ export function CastwaveNav() {
           onClick={() => setMobileOpen((v) => !v)}
           aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={mobileOpen}
-          className="rounded-xl border border-white/15 bg-white/[0.05] p-2 text-white lg:hidden"
+          className="rounded-xl border border-[#eeeeee] bg-[#f8f8f8] p-2 text-[#222222] lg:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-white/10 bg-[#040714]/95 px-4 py-4 backdrop-blur-xl lg:hidden">
-          <nav className="flex flex-col gap-3 text-sm text-slate-200">
+        <div className="border-t border-[#eeeeee] bg-white/95 px-4 py-4 backdrop-blur-lg lg:hidden">
+          <nav className="flex flex-col gap-3 text-sm text-[#3a3a3a]">
             <a href="#features" onClick={() => setMobileOpen(false)} className="py-1">
               Product &amp; Features
             </a>
@@ -120,11 +120,11 @@ export function CastwaveNav() {
             <Link href="/help" onClick={() => setMobileOpen(false)} className="py-1">
               Help
             </Link>
-            <div className="mt-2 border-t border-white/10 pt-3">
+            <div className="mt-2 border-t border-[#eeeeee] pt-3">
               <Link
                 href="/"
                 onClick={() => setMobileOpen(false)}
-                className="block rounded-full bg-gradient-to-r from-sky-500 via-indigo-500 to-fuchsia-500 py-2.5 text-center text-xs font-semibold text-white"
+                className="btn btn-primary w-full py-2.5 text-center text-sm font-semibold"
               >
                 Open Studio
               </Link>

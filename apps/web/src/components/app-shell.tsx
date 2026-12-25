@@ -131,8 +131,8 @@ export function AppShell({
           'relative flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors',
           compact && 'justify-center px-2',
           active
-            ? 'bg-white/[0.1] text-copper-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
-            : 'text-muted-foreground hover:bg-white/[0.06] hover:text-foreground'
+            ? 'bg-primary/10 text-primary font-semibold'
+            : 'text-muted-foreground hover:bg-muted hover:text-foreground'
         )}
       >
         {active && (
@@ -235,7 +235,7 @@ export function AppShell({
       {/* Desktop collapsible glass sidebar */}
       <aside
         className={cn(
-          'hidden shrink-0 border-r border-border bg-white/[0.04] backdrop-blur-xl transition-all duration-200 lg:block',
+          'hidden shrink-0 border-r border-border bg-muted/60 backdrop-blur-xl transition-all duration-200 lg:block',
           sidebarCollapsed ? 'w-20' : 'w-64'
         )}
       >
@@ -469,7 +469,7 @@ export function AppShell({
                   setCreateOpen(false);
                   setNotifOpen(false);
                 }}
-                className="metal flex h-9 w-9 items-center justify-center overflow-hidden rounded-full text-xs font-semibold text-ink"
+                className="metal flex h-9 w-9 items-center justify-center overflow-hidden rounded-full text-xs font-semibold text-white"
                 aria-label="Account menu"
               >
                 {userAvatar ? (
@@ -552,7 +552,7 @@ export function AppShell({
           <Link
             href="/streams/new"
             aria-label="Create stream"
-            className="metal -mt-5 flex h-12 w-12 items-center justify-center rounded-full text-ink shadow-xl"
+            className="metal -mt-5 flex h-12 w-12 items-center justify-center rounded-full text-white shadow-xl"
           >
             <Plus className="h-5 w-5" strokeWidth={1.75} />
           </Link>
