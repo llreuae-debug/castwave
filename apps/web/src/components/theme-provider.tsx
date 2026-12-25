@@ -13,11 +13,11 @@ const ThemeContext = createContext<{
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('light');
+  const [theme, setTheme] = useState<Theme>('dark');
 
   useEffect(() => {
     const saved = window.localStorage.getItem('cw-theme') as Theme | null;
-    const initial: Theme = saved === 'dark' ? 'dark' : 'light';
+    const initial: Theme = saved === 'light' ? 'light' : 'dark';
     setTheme(initial);
     document.documentElement.classList.toggle('dark', initial === 'dark');
     document.documentElement.classList.toggle('light', initial === 'light');

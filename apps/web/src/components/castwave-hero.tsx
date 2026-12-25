@@ -52,25 +52,25 @@ export function CastwaveHero() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full overflow-x-clip bg-white text-[#222222]"
+      className="relative w-full overflow-x-clip bg-[#050708] text-white"
     >
-      {/* Subtle light-theme ambient blue wash */}
+      {/* Emerald Dark Gradients ambient glow */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-24 top-8 h-[420px] w-[420px] rounded-full bg-[#4063f4]/10 blur-[120px]" />
-        <div className="absolute right-0 top-10 h-[500px] w-[500px] rounded-full bg-[#3e7bf6]/12 blur-[130px]" />
+        <div className="absolute -left-24 top-8 h-[420px] w-[420px] rounded-full bg-emerald-500/15 blur-[130px]" />
+        <div className="absolute right-0 top-10 h-[500px] w-[500px] rounded-full bg-emerald-400/12 blur-[140px]" />
 
         <svg
-          className="absolute inset-x-0 bottom-0 h-44 w-full opacity-40"
+          className="absolute inset-x-0 bottom-0 h-44 w-full opacity-35"
           viewBox="0 0 1440 220"
           fill="none"
           preserveAspectRatio="none"
         >
           <defs>
             <linearGradient id="cw-hero-wave" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#4063f4" stopOpacity="0" />
-              <stop offset="40%" stopColor="#4063f4" stopOpacity="0.28" />
-              <stop offset="70%" stopColor="#3e7bf6" stopOpacity="0.32" />
-              <stop offset="100%" stopColor="#3e7bf6" stopOpacity="0" />
+              <stop offset="0%" stopColor="#6ee7b7" stopOpacity="0" />
+              <stop offset="40%" stopColor="#34d399" stopOpacity="0.45" />
+              <stop offset="70%" stopColor="#16a34a" stopOpacity="0.4" />
+              <stop offset="100%" stopColor="#14532d" stopOpacity="0" />
             </linearGradient>
           </defs>
           <path
@@ -90,9 +90,9 @@ export function CastwaveHero() {
           PARTICLES.map((p, idx) => (
             <motion.span
               key={idx}
-              className="absolute rounded-full bg-[#4063f4]/35"
+              className="absolute rounded-full bg-emerald-400/50 shadow-[0_0_8px_rgba(52,211,153,0.65)]"
               style={{ left: p.left, top: p.top, width: p.size, height: p.size }}
-              animate={{ y: [0, -16, 0], opacity: [0.2, 0.65, 0.2] }}
+              animate={{ y: [0, -16, 0], opacity: [0.2, 0.75, 0.2] }}
               transition={{ duration: p.duration, delay: p.delay, repeat: Infinity, ease: 'easeInOut' }}
             />
           ))}
@@ -107,27 +107,25 @@ export function CastwaveHero() {
           className="space-y-6 lg:col-span-6"
         >
           <motion.div variants={itemVariants}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#eeeeee] bg-[#f8f8f8] px-4 py-1.5 text-xs font-medium text-[#3a3a3a] shadow-[var(--shadow-2)]">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-[#4063f4]" />
+            <span className="eyebrow-tracked inline-flex items-center gap-2.5 text-white/70">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
               <span>Cast Wave Live · Cloud Multistreaming</span>
             </span>
           </motion.div>
 
           <motion.div variants={itemVariants} className="space-y-4">
-            <h1 className="font-[family-name:var(--font-heading)] text-4xl font-extrabold leading-[1.02] tracking-[-0.02em] text-[#222222] sm:text-6xl lg:text-[72px]">
-              Go live everywhere.{' '}
-              <span className="block text-[#4063f4]">
-                All at once.
-              </span>
+            <h1 className="font-[family-name:var(--font-heading)] text-5xl font-extrabold leading-[0.94] tracking-[-0.04em] sm:text-7xl lg:text-[84px]">
+              <span className="text-gradient-emerald block">Go live</span>
+              <span className="block text-white">everywhere.</span>
             </h1>
-            <p className="text-lg font-semibold text-[#3a3a3a] sm:text-xl">
-              One stream. Every platform. Zero complexity.
+            <p className="eyebrow-tracked pt-1 text-white/75">
+              One stream &nbsp;·&nbsp; Every platform &nbsp;·&nbsp; Zero complexity
             </p>
           </motion.div>
 
           <motion.p
             variants={itemVariants}
-            className="max-w-xl text-base leading-relaxed text-[#707070]"
+            className="max-w-xl text-base leading-relaxed text-white/65"
           >
             Broadcast live, schedule videos, and reach your audience across multiple social
             platforms from one powerful streaming platform.
@@ -137,7 +135,7 @@ export function CastwaveHero() {
             <motion.div whileHover={prefersReducedMotion ? undefined : { scale: 1.02 }} whileTap={{ scale: 0.98 }}>
               <Link
                 href="/"
-                className="btn btn-primary h-12 px-7 text-base font-semibold"
+                className="btn btn-primary h-12 px-7 text-base"
               >
                 <span>Start Streaming Free</span>
                 <ArrowRight className="h-4 w-4" strokeWidth={2} />
@@ -147,9 +145,9 @@ export function CastwaveHero() {
             <motion.div whileHover={prefersReducedMotion ? undefined : { scale: 1.02 }} whileTap={{ scale: 0.98 }}>
               <a
                 href="#showcase"
-                className="btn btn-secondary h-12 px-8 text-base font-medium"
+                className="btn btn-secondary h-12 px-8 text-base"
               >
-                <Play className="h-3.5 w-3.5 text-[#4063f4]" />
+                <Play className="h-3.5 w-3.5 text-emerald-400" />
                 <span>Explore Platform</span>
               </a>
             </motion.div>
@@ -157,10 +155,10 @@ export function CastwaveHero() {
 
           <motion.div
             variants={itemVariants}
-            className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#eeeeee] pt-5 text-xs text-[#707070]"
+            className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-5 text-xs text-white/60"
           >
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#3a3a3a]">
-              <Wifi className="h-3.5 w-3.5 text-[#4063f4]" />
+            <span className="inline-flex items-center gap-1.5 font-medium text-white/80">
+              <Wifi className="h-3.5 w-3.5 text-emerald-400" />
               Connect your channels. Create your stream. Broadcast everywhere.
             </span>
           </motion.div>
@@ -176,11 +174,11 @@ export function CastwaveHero() {
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-6 rounded-full bg-gradient-to-tr from-[#4063f4]/12 via-[#3e7bf6]/10 to-sky-400/10 blur-3xl"
+            className="pointer-events-none absolute inset-6 rounded-full bg-gradient-to-tr from-emerald-500/20 via-emerald-400/10 to-teal-500/15 blur-3xl"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute h-[84%] w-[84%] max-h-[430px] max-w-[430px] rounded-full border border-[#eeeeee] bg-[#f8f8f8]/70 shadow-[var(--shadow-2)]"
+            className="pointer-events-none absolute h-[84%] w-[84%] max-h-[430px] max-w-[430px] rounded-full border border-white/10 bg-white/[0.02]"
           />
 
           <div className="relative z-10 w-full max-w-[460px]">
@@ -191,29 +189,29 @@ export function CastwaveHero() {
           <motion.div
             animate={prefersReducedMotion ? undefined : { y: [0, -6, 0] }}
             transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-            className="relative z-20 -mt-6 w-full max-w-sm rounded-3xl border border-[#eeeeee] bg-white/90 p-4 shadow-[var(--shadow-5)] backdrop-blur-md"
+            className="relative z-20 -mt-6 w-full max-w-sm rounded-3xl border border-white/12 bg-[#0d1215]/90 p-4 shadow-[var(--shadow-5)] backdrop-blur-xl"
           >
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#4063f4] text-white shadow-[var(--shadow-1)]">
+                <span className="metal flex h-9 w-9 items-center justify-center rounded-xl text-[#03150d]">
                   <Radio className="h-4 w-4" />
                 </span>
                 <div>
-                  <p className="text-xs font-semibold text-[#222222]">Cast Wave Live Cloud Relay</p>
-                  <p className="text-[11px] text-[#707070]">One ingest → simultaneous fan-out</p>
+                  <p className="text-xs font-semibold text-white">Cast Wave Live Cloud Relay</p>
+                  <p className="text-[11px] text-white/60">One ingest → simultaneous fan-out</p>
                 </div>
               </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-2.5 py-1 text-[10px] font-semibold text-red-600 ring-1 ring-red-200">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-500" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-red-500/15 px-2.5 py-1 text-[10px] font-semibold text-red-400 ring-1 ring-red-400/30">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-400" />
                 LIVE
               </span>
             </div>
-            <div className="mt-3 flex items-center justify-between border-t border-[#eeeeee] pt-2.5 text-[11px] text-[#707070]">
+            <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5 text-[11px] text-white/65">
               <span className="inline-flex items-center gap-1.5">
-                <Signal className="h-3.5 w-3.5 text-[#4063f4]" />
+                <Signal className="h-3.5 w-3.5 text-emerald-400" />
                 1080p60 · RTMP / SRT / WHIP
               </span>
-              <span className="font-medium text-[#4063f4]">Drag 3D cloud ↑</span>
+              <span className="font-medium text-emerald-300">Drag 3D cloud ↑</span>
             </div>
           </motion.div>
         </motion.div>

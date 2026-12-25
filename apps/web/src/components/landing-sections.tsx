@@ -25,15 +25,15 @@ import { GlassTabs } from '@/components/ui/glass-tabs';
 import { CastwaveLogo } from '@/components/castwave-logo';
 
 const PLATFORMS = [
-  { name: 'YouTube', mode: 'Native OAuth', accent: 'border-red-200 bg-red-50/60 text-red-700' },
-  { name: 'Facebook', mode: 'Native OAuth', accent: 'border-blue-200 bg-blue-50/60 text-blue-700' },
-  { name: 'Twitch', mode: 'Native OAuth', accent: 'border-violet-200 bg-violet-50/60 text-violet-700' },
-  { name: 'Instagram', mode: 'RTMP Key', accent: 'border-pink-200 bg-pink-50/60 text-pink-700' },
-  { name: 'TikTok', mode: 'RTMP Key', accent: 'border-cyan-200 bg-cyan-50/60 text-cyan-700' },
-  { name: 'LinkedIn', mode: 'RTMP Key', accent: 'border-sky-200 bg-sky-50/60 text-sky-700' },
-  { name: 'X (Twitter)', mode: 'RTMP Key', accent: 'border-[#eeeeee] bg-[#f8f8f8] text-[#3a3a3a]' },
-  { name: 'Kick', mode: 'RTMP Key', accent: 'border-emerald-200 bg-emerald-50/60 text-emerald-700' },
-  { name: 'Custom RTMP', mode: 'Any Server', accent: 'border-amber-200 bg-amber-50/60 text-amber-700' },
+  { name: 'YouTube', mode: 'Native OAuth', accent: 'border-red-400/25 bg-red-500/10 text-red-300' },
+  { name: 'Facebook', mode: 'Native OAuth', accent: 'border-blue-400/25 bg-blue-500/10 text-blue-300' },
+  { name: 'Twitch', mode: 'Native OAuth', accent: 'border-violet-400/25 bg-violet-500/10 text-violet-300' },
+  { name: 'Instagram', mode: 'RTMP Key', accent: 'border-pink-400/25 bg-pink-500/10 text-pink-300' },
+  { name: 'TikTok', mode: 'RTMP Key', accent: 'border-cyan-400/25 bg-cyan-500/10 text-cyan-300' },
+  { name: 'LinkedIn', mode: 'RTMP Key', accent: 'border-sky-400/25 bg-sky-500/10 text-sky-300' },
+  { name: 'X (Twitter)', mode: 'RTMP Key', accent: 'border-white/15 bg-white/[0.06] text-white/80' },
+  { name: 'Kick', mode: 'RTMP Key', accent: 'border-emerald-400/25 bg-emerald-500/10 text-emerald-300' },
+  { name: 'Custom RTMP', mode: 'Any Server', accent: 'border-amber-400/25 bg-amber-500/10 text-amber-300' },
 ];
 
 const FEATURES = [
@@ -214,17 +214,18 @@ export function LandingSections({
     SHOWCASE_TABS.find((t) => t.id === showcaseTab) ?? SHOWCASE_TABS[0]!;
 
   return (
-    <div className="bg-white text-[#3a3a3a]">
+    <div className="bg-[#050708] text-white">
       {/* 4. Social Media Integration Ecosystem */}
       <section className="mx-auto max-w-[1400px] px-4 py-20 sm:px-8">
         <div className="text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#eeeeee] bg-[#f8f8f8] px-4 py-1.5 text-xs font-semibold text-[#4063f4]">
+          <span className="eyebrow-tracked text-emerald-300/80">
             Connected Ecosystem
           </span>
-          <h2 className="mt-4 font-[family-name:var(--font-heading)] text-3xl font-extrabold leading-[1.11] tracking-[-0.02em] text-[#222222] sm:text-[36px]">
-            One connection. Endless reach.
+          <h2 className="mt-3 font-[family-name:var(--font-heading)] text-3xl font-extrabold leading-[1.04] tracking-[-0.03em] sm:text-5xl">
+            <span className="text-gradient-emerald">One connection.</span>{' '}
+            <span className="text-white">Endless reach.</span>
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-base text-[#707070]">
+          <p className="mx-auto mt-4 max-w-2xl text-base text-white/65">
             Send a single feed from Cast Wave Live and distribute it simultaneously via native OAuth
             and standard RTMP/SRT/WHIP endpoints.
           </p>
@@ -235,10 +236,10 @@ export function LandingSections({
             <motion.div
               key={p.name}
               whileHover={prefersReducedMotion ? undefined : { y: -3 }}
-              className="rounded-2xl border border-[#eeeeee] bg-white p-5 shadow-[var(--shadow-2)] transition hover:border-[#4063f4]/30 hover:shadow-[var(--shadow-5)]"
+              className="rounded-2xl border border-white/10 bg-[#0d1215]/90 p-5 shadow-[var(--shadow-2)] backdrop-blur-md transition hover:border-emerald-400/35 hover:shadow-[var(--shadow-5)]"
             >
               <div className="flex items-center justify-between gap-2">
-                <p className="text-sm font-bold text-[#222222]">{p.name}</p>
+                <p className="text-sm font-bold text-white">{p.name}</p>
                 <span className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${p.accent}`}>
                   {p.mode}
                 </span>
@@ -252,16 +253,16 @@ export function LandingSections({
       <section id="features" className="mx-auto max-w-[1400px] px-4 py-20 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4063f4]">
+            <p className="eyebrow-tracked text-emerald-300/80">
               Platform Capabilities
             </p>
-            <h2 className="mt-2 font-[family-name:var(--font-heading)] text-3xl font-extrabold leading-[1.11] tracking-[-0.02em] text-[#222222] sm:text-[36px]">
+            <h2 className="mt-2 font-[family-name:var(--font-heading)] text-3xl font-extrabold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl">
               Built for Effortless Multistreaming
             </h2>
           </div>
           <Link
             href="/help"
-            className="link inline-flex items-center gap-1.5 text-sm font-semibold text-[#4063f4]"
+            className="link inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-300"
           >
             <span>Read the guides</span>
             <ArrowRight className="h-4 w-4" />
@@ -274,21 +275,21 @@ export function LandingSections({
             return (
               <div
                 key={f.num}
-                className="group flex flex-col justify-between rounded-2xl border border-[#eeeeee] bg-white p-6 shadow-[var(--shadow-2)] transition hover:border-[#4063f4]/30 hover:shadow-[var(--shadow-5)]"
+                className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0d1215]/85 p-6 shadow-[var(--shadow-2)] backdrop-blur-md transition hover:border-emerald-400/35 hover:shadow-[var(--shadow-5)]"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#4063f4]/10 text-[#4063f4]">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-300">
                       <Icon className="h-5 w-5" strokeWidth={1.75} />
                     </span>
-                    <span className="font-mono text-xs font-semibold text-[#707070]">{f.num}</span>
+                    <span className="font-mono text-xs font-semibold text-white/45">{f.num}</span>
                   </div>
-                  <h3 className="font-[family-name:var(--font-heading)] text-lg font-bold text-[#222222]">{f.title}</h3>
-                  <p className="text-sm leading-relaxed text-[#707070]">{f.desc}</p>
+                  <h3 className="font-[family-name:var(--font-heading)] text-lg font-bold text-white">{f.title}</h3>
+                  <p className="text-sm leading-relaxed text-white/65">{f.desc}</p>
                 </div>
                 <Link
                   href={f.href}
-                  className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-[#4063f4] transition group-hover:text-[rgb(64,158,255)]"
+                  className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-emerald-300 transition group-hover:text-emerald-200"
                 >
                   <span>{f.cta}</span>
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -301,12 +302,12 @@ export function LandingSections({
 
       {/* 6. How It Works — Three Simple Steps */}
       <section className="mx-auto max-w-[1400px] px-4 py-20 sm:px-8">
-        <div className="rounded-3xl border border-[#eeeeee] bg-[#f8f8f8] px-6 py-14 sm:px-10">
+        <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-[#0d1215] to-[#070a0c] px-6 py-14 sm:px-10">
           <div className="text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4063f4]">
+            <p className="eyebrow-tracked text-emerald-300/80">
               How It Works
             </p>
-            <h2 className="mt-2 font-[family-name:var(--font-heading)] text-3xl font-extrabold leading-[1.11] tracking-[-0.02em] text-[#222222] sm:text-[36px]">
+            <h2 className="mt-2 font-[family-name:var(--font-heading)] text-3xl font-extrabold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl">
               Live Everywhere in Three Steps
             </h2>
           </div>
@@ -331,11 +332,11 @@ export function LandingSections({
             ].map((item) => (
               <div
                 key={item.step}
-                className="rounded-2xl border border-[#eeeeee] bg-white p-6 shadow-[var(--shadow-2)]"
+                className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 shadow-[var(--shadow-2)]"
               >
-                <span className="font-mono text-xs font-semibold text-[#4063f4]">{item.step}</span>
-                <h3 className="mt-3 font-[family-name:var(--font-heading)] text-xl font-bold text-[#222222]">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#707070]">{item.desc}</p>
+                <span className="font-mono text-xs font-semibold text-emerald-300">{item.step}</span>
+                <h3 className="mt-3 font-[family-name:var(--font-heading)] text-xl font-bold text-white">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/65">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -345,34 +346,34 @@ export function LandingSections({
       {/* 7. Interactive Product Showcase */}
       <section id="showcase" className="mx-auto max-w-[1400px] px-4 py-20 sm:px-8">
         <div className="text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4063f4]">
+          <p className="eyebrow-tracked text-emerald-300/80">
             Interactive Product Tour
           </p>
-          <h2 className="mt-2 font-[family-name:var(--font-heading)] text-3xl font-extrabold leading-[1.11] tracking-[-0.02em] text-[#222222] sm:text-[36px]">
+          <h2 className="mt-2 font-[family-name:var(--font-heading)] text-3xl font-extrabold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl">
             Explore the Cast Wave Live Workspace
           </h2>
         </div>
 
         <div className="mt-8 flex justify-center overflow-x-auto pb-2">
           <GlassTabs
-            variant="light"
+            variant="dark"
             value={showcaseTab}
             onChange={setShowcaseTab}
             options={SHOWCASE_TABS.map((t) => ({ id: t.id, label: t.label }))}
           />
         </div>
 
-        <div className="mt-6 grid items-center gap-8 rounded-3xl border border-[#eeeeee] bg-[#f8f8f8] p-6 shadow-[var(--shadow-5)] sm:p-10 lg:grid-cols-12">
+        <div className="mt-6 grid items-center gap-8 rounded-3xl border border-white/10 bg-gradient-to-br from-[#0d1412] via-[#0a0f0e] to-[#050708] p-6 shadow-[var(--shadow-5)] sm:p-10 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-5">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#eeeeee] bg-white px-3.5 py-1 text-xs font-semibold text-[#4063f4] shadow-[var(--shadow-2)]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-300">
               <Sparkles className="h-3.5 w-3.5" /> {activeShowcase.label}
             </span>
-            <h3 className="font-[family-name:var(--font-heading)] text-2xl font-bold leading-[1.33] text-[#222222]">{activeShowcase.title}</h3>
-            <p className="text-base text-[#707070]">{activeShowcase.summary}</p>
-            <ul className="space-y-2.5 pt-1 text-sm text-[#3a3a3a]">
+            <h3 className="font-[family-name:var(--font-heading)] text-2xl font-bold leading-[1.2] text-white">{activeShowcase.title}</h3>
+            <p className="text-base text-white/65">{activeShowcase.summary}</p>
+            <ul className="space-y-2.5 pt-1 text-sm text-white/85">
               {activeShowcase.highlights.map((h) => (
                 <li key={h} className="flex items-center gap-2.5">
-                  <Check className="h-4 w-4 text-[#4063f4]" />
+                  <Check className="h-4 w-4 text-emerald-400" />
                   <span>{h}</span>
                 </li>
               ))}
@@ -388,30 +389,30 @@ export function LandingSections({
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#eeeeee] bg-white p-6 shadow-[var(--shadow-2)] lg:col-span-7">
-            <div className="flex items-center justify-between border-b border-[#eeeeee] pb-3 text-xs text-[#707070]">
-              <span className="font-mono font-medium text-[#4063f4]">castwave.tech / {activeShowcase.id}</span>
-              <span className="inline-flex items-center gap-1.5 font-medium text-emerald-600">
-                <span className="h-2 w-2 rounded-full bg-emerald-500" /> Ready
+          <div className="rounded-2xl border border-white/10 bg-[#050708]/90 p-6 shadow-[var(--shadow-2)] lg:col-span-7">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3 text-xs text-white/55">
+              <span className="font-mono font-medium text-emerald-300">castwave.tech / {activeShowcase.id}</span>
+              <span className="inline-flex items-center gap-1.5 font-medium text-emerald-400">
+                <span className="h-2 w-2 rounded-full bg-emerald-400" /> Ready
               </span>
             </div>
             <div className="mt-5 grid gap-3.5 sm:grid-cols-2">
               {activeShowcase.highlights.map((h, i) => (
                 <div
                   key={h}
-                  className="rounded-xl border border-[#eeeeee] bg-[#f8f8f8] p-4"
+                  className="rounded-xl border border-white/10 bg-white/[0.03] p-4"
                 >
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#707070]">
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-white/45">
                     Module 0{i + 1}
                   </p>
-                  <p className="mt-1 text-sm font-semibold text-[#222222]">{h}</p>
+                  <p className="mt-1 text-sm font-semibold text-white">{h}</p>
                 </div>
               ))}
-              <div className="rounded-xl border border-[#4063f4]/25 bg-[#4063f4]/5 p-4">
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#4063f4]">
+              <div className="rounded-xl border border-emerald-400/25 bg-emerald-500/10 p-4">
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
                   Cloud Relay
                 </p>
-                <p className="mt-1 text-sm font-semibold text-[#222222]">
+                <p className="mt-1 text-sm font-semibold text-white">
                   Protected &amp; Workspace-Scoped
                 </p>
               </div>
@@ -423,10 +424,10 @@ export function LandingSections({
       {/* 8. Use Cases */}
       <section id="solutions" className="mx-auto max-w-[1400px] px-4 py-20 sm:px-8">
         <div className="text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4063f4]">
+          <p className="eyebrow-tracked text-emerald-300/80">
             Who It&apos;s For
           </p>
-          <h2 className="mt-2 font-[family-name:var(--font-heading)] text-3xl font-extrabold leading-[1.11] tracking-[-0.02em] text-[#222222] sm:text-[36px]">
+          <h2 className="mt-2 font-[family-name:var(--font-heading)] text-3xl font-extrabold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl">
             Built for Every Voice &amp; Organization
           </h2>
         </div>
@@ -435,10 +436,10 @@ export function LandingSections({
           {USE_CASES.map((u) => (
             <div
               key={u.title}
-              className="rounded-2xl border border-[#eeeeee] bg-white p-6 shadow-[var(--shadow-2)] transition hover:border-[#4063f4]/30 hover:shadow-[var(--shadow-5)]"
+              className="rounded-2xl border border-white/10 bg-[#0d1215]/80 p-6 shadow-[var(--shadow-2)] transition hover:border-emerald-400/30 hover:shadow-[var(--shadow-5)]"
             >
-              <h3 className="font-[family-name:var(--font-heading)] text-base font-bold text-[#222222]">{u.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#707070]">{u.desc}</p>
+              <h3 className="font-[family-name:var(--font-heading)] text-base font-bold text-white">{u.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-white/65">{u.desc}</p>
             </div>
           ))}
         </div>
@@ -447,15 +448,15 @@ export function LandingSections({
       {/* 9. Pricing Section (Verified Plan Data) */}
       <section id="pricing" className="mx-auto max-w-[1400px] px-4 py-20 sm:px-8">
         <div className="flex flex-col items-center text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4063f4]">
+          <p className="eyebrow-tracked text-emerald-300/80">
             Transparent Plans
           </p>
-          <h2 className="mt-2 font-[family-name:var(--font-heading)] text-3xl font-extrabold leading-[1.11] tracking-[-0.02em] text-[#222222] sm:text-[36px]">
+          <h2 className="mt-2 font-[family-name:var(--font-heading)] text-3xl font-extrabold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl">
             Scale as Your Audience Grows
           </h2>
           <div className="mt-6">
             <GlassTabs
-              variant="light"
+              variant="dark"
               value={billingPeriod}
               onChange={(v) => setBillingPeriod(v as 'month' | 'year')}
               options={[
@@ -475,32 +476,32 @@ export function LandingSections({
                 key={plan.code}
                 className={`flex flex-col justify-between rounded-2xl border p-6 ${
                   plan.recommended
-                    ? 'border-[#4063f4] bg-white shadow-[var(--shadow-5)] ring-1 ring-[#4063f4]/20'
-                    : 'border-[#eeeeee] bg-[#f8f8f8] shadow-[var(--shadow-2)]'
+                    ? 'border-emerald-400/50 bg-gradient-to-b from-emerald-500/15 to-[#0d1215] shadow-[var(--shadow-5)] ring-1 ring-emerald-400/25'
+                    : 'border-white/10 bg-[#0d1215]/80 shadow-[var(--shadow-2)]'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-[family-name:var(--font-heading)] text-lg font-bold text-[#222222]">{plan.name}</h3>
+                    <h3 className="font-[family-name:var(--font-heading)] text-lg font-bold text-white">{plan.name}</h3>
                     {plan.recommended && (
-                      <span className="rounded-full bg-[#4063f4]/10 px-2.5 py-0.5 text-[10px] font-semibold text-[#4063f4]">
+                      <span className="rounded-full bg-emerald-400/15 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-300">
                         Recommended
                       </span>
                     )}
                   </div>
-                  <p className="mt-1 text-xs text-[#707070]">{plan.desc}</p>
-                  <p className="mt-4 font-[family-name:var(--font-heading)] text-3xl font-extrabold text-[#222222]">
+                  <p className="mt-1 text-xs text-white/60">{plan.desc}</p>
+                  <p className="mt-4 font-[family-name:var(--font-heading)] text-4xl font-extrabold text-white">
                     ${displayPrice}
-                    <span className="text-xs font-normal text-[#707070]">/mo</span>
+                    <span className="text-xs font-normal text-white/55">/mo</span>
                   </p>
                   {billingPeriod === 'year' && plan.year > 0 && (
-                    <p className="text-[11px] font-medium text-[#4063f4]">${plan.year} billed yearly</p>
+                    <p className="text-[11px] font-medium text-emerald-300">${plan.year} billed yearly</p>
                   )}
 
-                  <ul className="mt-5 space-y-2.5 text-xs text-[#3a3a3a]">
+                  <ul className="mt-5 space-y-2.5 text-xs text-white/75">
                     {plan.features.map((f) => (
                       <li key={f} className="flex items-start gap-2">
-                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#4063f4]" />
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
                         <span>{f}</span>
                       </li>
                     ))}
@@ -525,55 +526,55 @@ export function LandingSections({
 
       {/* 10. Trust, Security & FAQ */}
       <section id="faq" className="mx-auto max-w-4xl px-4 py-20 sm:px-6">
-        <div className="mb-12 grid gap-5 rounded-2xl border border-[#eeeeee] bg-[#f8f8f8] p-6 shadow-[var(--shadow-2)] sm:grid-cols-3">
+        <div className="mb-12 grid gap-5 rounded-2xl border border-white/10 bg-[#0d1215]/90 p-6 shadow-[var(--shadow-2)] sm:grid-cols-3">
           <div className="flex items-start gap-3">
-            <ShieldCheck className="h-5 w-5 shrink-0 text-[#4063f4]" />
+            <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-400" />
             <div>
-              <p className="text-xs font-bold text-[#222222]">OAuth 2.0 + PKCE</p>
-              <p className="mt-1 text-xs text-[#707070]">
+              <p className="text-xs font-bold text-white">OAuth 2.0 + PKCE</p>
+              <p className="mt-1 text-xs text-white/60">
                 Encrypted credentials &amp; HttpOnly secure session cookies.
               </p>
             </div>
           </div>
           <div className="flex items-start gap-3">
-            <Layers className="h-5 w-5 shrink-0 text-[#4063f4]" />
+            <Layers className="h-5 w-5 shrink-0 text-emerald-400" />
             <div>
-              <p className="text-xs font-bold text-[#222222]">Private Cloud Storage</p>
-              <p className="mt-1 text-xs text-[#707070]">
+              <p className="text-xs font-bold text-white">Private Cloud Storage</p>
+              <p className="mt-1 text-xs text-white/60">
                 Short-lived signed playback tokens for gated videos.
               </p>
             </div>
           </div>
           <div className="flex items-start gap-3">
-            <Users className="h-5 w-5 shrink-0 text-[#4063f4]" />
+            <Users className="h-5 w-5 shrink-0 text-emerald-400" />
             <div>
-              <p className="text-xs font-bold text-[#222222]">Workspace RBAC</p>
-              <p className="mt-1 text-xs text-[#707070]">
+              <p className="text-xs font-bold text-white">Workspace RBAC</p>
+              <p className="mt-1 text-xs text-white/60">
                 Owner, Admin, and Co-host roles across every workspace.
               </p>
             </div>
           </div>
         </div>
 
-        <h2 className="text-center font-[family-name:var(--font-heading)] text-3xl font-extrabold text-[#222222]">Frequently Asked Questions</h2>
+        <h2 className="text-center font-[family-name:var(--font-heading)] text-3xl font-extrabold text-white sm:text-4xl">Frequently Asked Questions</h2>
         <div className="mt-8 space-y-3">
           {faqs.map((item, idx) => {
             const isOpen = openFaq === idx;
             return (
               <div
                 key={item.q}
-                className="overflow-hidden rounded-2xl border border-[#eeeeee] bg-white shadow-[var(--shadow-2)]"
+                className="overflow-hidden rounded-2xl border border-white/10 bg-[#0d1215]/85 shadow-[var(--shadow-2)]"
               >
                 <button
                   type="button"
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
                   aria-expanded={isOpen}
                   aria-controls={`faq-answer-${idx}`}
-                  className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-sm font-semibold text-[#222222]"
+                  className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-sm font-semibold text-white"
                 >
                   <span>{item.q}</span>
                   <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-[#707070] transition-transform ${
+                    className={`h-4 w-4 shrink-0 text-white/55 transition-transform ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                   />
@@ -582,7 +583,7 @@ export function LandingSections({
                 <div
                   id={`faq-answer-${idx}`}
                   hidden={!isOpen}
-                  className="border-t border-[#eeeeee] px-6 py-4 text-sm leading-relaxed text-[#707070]"
+                  className="border-t border-white/10 px-6 py-4 text-sm leading-relaxed text-white/70"
                 >
                   {item.a}
                 </div>
@@ -593,25 +594,26 @@ export function LandingSections({
       </section>
 
       {/* 11. Final CTA Section */}
-      <section className="relative overflow-hidden border-t border-[#eeeeee] bg-[#f8f8f8] px-4 py-24 text-center sm:px-8">
+      <section className="relative overflow-hidden border-t border-white/10 bg-gradient-to-b from-[#080d0b] via-[#060a09] to-[#050708] px-4 py-24 text-center sm:px-8">
         <div className="mx-auto max-w-3xl space-y-5">
-          <h2 className="font-[family-name:var(--font-heading)] text-3xl font-extrabold leading-[1.11] tracking-[-0.02em] text-[#222222] sm:text-5xl">
-            Your content deserves to be everywhere.
+          <h2 className="font-[family-name:var(--font-heading)] text-4xl font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-6xl">
+            <span className="text-gradient-emerald">Your content deserves</span>{' '}
+            <span className="text-white">to be everywhere.</span>
           </h2>
-          <p className="text-base text-[#707070]">
+          <p className="text-base text-white/65">
             Take control of your broadcasts. Connect your audience. Grow your reach with Cast Wave Live.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <Link
               href="/"
-              className="btn btn-primary h-12 px-7 text-base font-semibold"
+              className="btn btn-primary h-12 px-7 text-base"
             >
               <span>Start Streaming Free</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
             <a
               href="#features"
-              className="btn btn-secondary h-12 px-8 text-base font-medium"
+              className="btn btn-secondary h-12 px-8 text-base"
             >
               Explore Features
             </a>
@@ -620,11 +622,11 @@ export function LandingSections({
       </section>
 
       {/* 12. Multi-Column Footer */}
-      <footer className="border-t border-[#eeeeee] bg-white px-4 py-16 sm:px-8">
+      <footer className="border-t border-white/10 bg-[#050708] px-4 py-16 sm:px-8">
         <div className="mx-auto grid max-w-[1400px] gap-10 md:grid-cols-12">
           <div className="space-y-4 md:col-span-4">
             <CastwaveLogo size={30} />
-            <p className="text-sm leading-relaxed text-[#707070]">
+            <p className="text-sm leading-relaxed text-white/60">
               Less complexity. More creativity. One stream. Everywhere.
             </p>
             <form
@@ -644,11 +646,11 @@ export function LandingSections({
                 onChange={(e) => setNewsletterEmail(e.target.value)}
                 placeholder="Product updates email"
                 aria-label="Email for product updates"
-                className="min-w-0 flex-1 rounded-full border border-[#eeeeee] bg-[#f8f8f8] px-4 py-2 text-xs text-[#222222] placeholder:text-[#707070]"
+                className="min-w-0 flex-1 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-xs text-white placeholder:text-white/45"
               />
               <button
                 type="submit"
-                className="btn btn-primary px-5 py-2 text-xs font-semibold"
+                className="btn btn-primary px-5 py-2 text-xs"
               >
                 {newsletterDone ? 'Joined' : 'Join'}
               </button>
@@ -657,8 +659,8 @@ export function LandingSections({
 
           <div className="grid grid-cols-2 gap-8 text-xs sm:grid-cols-4 md:col-span-8">
             <div className="space-y-2.5">
-              <p className="font-semibold text-[#222222]">Product</p>
-              <ul className="space-y-2 text-[#707070]">
+              <p className="font-semibold text-white">Product</p>
+              <ul className="space-y-2 text-white/60">
                 <li><Link href="/help/multistream-to-youtube-facebook-twitch" className="link">Multistreaming</Link></li>
                 <li><Link href="/help/browser-live-studio-with-guests" className="link">Live Studio</Link></li>
                 <li><Link href="/help/schedule-pre-recorded-live-stream" className="link">Pre-recorded</Link></li>
@@ -666,8 +668,8 @@ export function LandingSections({
               </ul>
             </div>
             <div className="space-y-2.5">
-              <p className="font-semibold text-[#222222]">Solutions</p>
-              <ul className="space-y-2 text-[#707070]">
+              <p className="font-semibold text-white">Solutions</p>
+              <ul className="space-y-2 text-white/60">
                 <li><a href="#solutions" className="link">Creators</a></li>
                 <li><a href="#solutions" className="link">Businesses</a></li>
                 <li><a href="#solutions" className="link">Churches</a></li>
@@ -675,15 +677,15 @@ export function LandingSections({
               </ul>
             </div>
             <div className="space-y-2.5">
-              <p className="font-semibold text-[#222222]">Resources</p>
-              <ul className="space-y-2 text-[#707070]">
+              <p className="font-semibold text-white">Resources</p>
+              <ul className="space-y-2 text-white/60">
                 <li><Link href="/help" className="link">Help Center</Link></li>
                 <li><a href="#faq" className="link">FAQ</a></li>
               </ul>
             </div>
             <div className="space-y-2.5">
-              <p className="font-semibold text-[#222222]">Company</p>
-              <ul className="space-y-2 text-[#707070]">
+              <p className="font-semibold text-white">Company</p>
+              <ul className="space-y-2 text-white/60">
                 <li><Link href="/about" className="link">About</Link></li>
                 {contactEmail && (
                   <>
@@ -699,10 +701,10 @@ export function LandingSections({
           </div>
         </div>
 
-        <div className="mx-auto mt-10 flex max-w-[1400px] flex-wrap items-center justify-between gap-4 border-t border-[#eeeeee] pt-6 text-xs text-[#707070]">
+        <div className="mx-auto mt-10 flex max-w-[1400px] flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/55">
           <p>© {new Date().getFullYear()} Cast Wave Live. All rights reserved.</p>
           <p className="inline-flex items-center gap-1.5">
-            <Tv className="h-3.5 w-3.5 text-[#4063f4]" />
+            <Tv className="h-3.5 w-3.5 text-emerald-400" />
             <span>castwave.tech</span>
           </p>
         </div>

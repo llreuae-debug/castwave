@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Nunito } from 'next/font/google';
+import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import { APP_NAME } from '@/config/brand';
 import { CONTACT_EMAIL } from '@/config/contact';
 import { ThemeProvider } from '@/components/theme-provider';
@@ -7,10 +7,10 @@ import { JsonLd } from '@/components/json-ld';
 import { OG_IMAGE, ORGANIZATION_ID, SITE_URL } from '@/lib/seo';
 import './globals.css';
 
-const nunito = Nunito({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['600', '700', '800'],
-  variable: '--font-nunito',
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-jakarta',
   display: 'swap',
 });
 
@@ -24,7 +24,7 @@ const inter = Inter({
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#ffffff',
+  themeColor: '#050708',
 };
 
 export const metadata: Metadata = {
@@ -101,7 +101,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${nunito.variable} ${inter.variable} light`}
+      className={`${jakarta.variable} ${inter.variable} dark`}
       suppressHydrationWarning
     >
       <body>

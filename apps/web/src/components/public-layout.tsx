@@ -31,7 +31,7 @@ export function PublicHeader() {
 
 export function PublicFooter() {
   return (
-    <footer className="mx-auto mt-16 grid max-w-[1400px] gap-8 border-t border-[#eeeeee] pt-8 text-xs text-[#707070] sm:grid-cols-2">
+    <footer className="mx-auto mt-16 grid max-w-[1400px] gap-8 border-t border-border pt-8 text-xs text-muted-foreground sm:grid-cols-2">
       <nav aria-label="Guides">
         <p className="font-semibold text-foreground">Guides</p>
         <ul className="mt-3 space-y-2">
