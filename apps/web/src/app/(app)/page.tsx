@@ -111,37 +111,37 @@ export default async function HomePage() {
         </p>
       </div>
 
-      {/* Instant Studio — Brushed Copper Metal Card */}
-      <section className="metal metal-card p-6 sm:p-8">
+      {/* Instant Studio — Copper-Rim Glass Hero Card */}
+      <section className="glass glass--copper p-6 sm:p-8">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-bg-deep text-copper-300">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-bg-deep text-copper-300 ring-1 ring-white/15">
                 <Video className="h-4 w-4" strokeWidth={1.5} />
               </span>
-              <span className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-ink/75">
+              <span className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-copper-300">
                 Instant Studio
               </span>
             </div>
-            <h2 className="text-xl font-semibold text-ink sm:text-2xl">
+            <h2 className="text-xl font-semibold text-foreground sm:text-2xl">
               Your Permanent Broadcast Room
             </h2>
-            <p className="font-mono text-xs text-ink/80">{instantUrl}</p>
+            <p className="font-mono text-xs text-muted-foreground">{instantUrl}</p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
             <CopyInstantLinkButton url={instantUrl} />
             <Link
               href="/studio"
-              className="rounded-full border border-ink/25 bg-white/25 px-4 py-2 text-xs font-semibold text-ink transition hover:bg-white/40"
+              className="pill-secondary px-4 py-2 text-xs font-semibold transition hover:border-copper-300"
             >
               Customize Link
             </Link>
             <Link
               href={`/studio/${instantSlug}`}
-              className="emerald-pill inline-flex items-center gap-1.5 px-5 py-2 text-xs font-semibold"
+              className="pill-primary inline-flex items-center gap-1.5 px-5 py-2 text-xs"
             >
               <span>Enter Studio</span>
-              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+              <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
             </Link>
           </div>
         </div>

@@ -45,7 +45,8 @@
 
   --copper-100: #f3d2b6;
   --copper-300: #dda77f;
-  --copper-500: #b97f58;
+  --copper-500: #b87333;
+  --copper: #b87333;
   --copper-700: #8a5a3b;
   --copper-grad: linear-gradient(
     135deg,
@@ -59,6 +60,13 @@
   --cream: #f7f2ec;
   --ink: #1b2a25;
   --ink-muted: #4a5a54;
+
+  --glass-fill: rgba(247, 242, 236, 0.08);
+  --glass-fill-strong: rgba(14, 63, 50, 0.72);
+  --glass-border: rgba(247, 242, 236, 0.16);
+  --glass-shadow: 0 10px 36px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --radius-glass: 18px;
 
   --live: #e5484d;
   --ok: #3dd68c;
@@ -100,6 +108,14 @@
   --ink: #1b2a25;
   --ink-muted: #4a5a54;
 
+  --copper: #8a5a3b;
+  --glass-fill: rgba(255, 255, 255, 0.74);
+  --glass-fill-strong: rgba(255, 255, 255, 0.94);
+  --glass-border: rgba(138, 90, 59, 0.2);
+  --glass-shadow: 0 10px 30px rgba(27, 42, 37, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --radius-glass: 18px;
+
   --shadow-card: 0 16px 36px -16px rgba(27, 42, 37, 0.22),
     inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
@@ -114,13 +130,23 @@ body {
 }
 
 body {
-  background: radial-gradient(circle at 50% 0%, var(--bg-glow) 0%, var(--bg) 48%, var(--bg-deep) 100%);
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(14, 63, 50, 0.9), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(184, 115, 51, 0.18), transparent 40%);
   background-attachment: fixed;
   color: var(--fg);
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-weight: 400;
   line-height: 1.6;
   min-height: 100vh;
+}
+
+.light body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.85), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(184, 115, 51, 0.12), transparent 40%);
 }
 
 /* Tabular numerals in Helvetica Neue for timers, stream keys, and stats */
@@ -201,23 +227,77 @@ pre {
 }
 
 .cream-card {
-  background-color: var(--cream);
+  background: linear-gradient(160deg, rgba(247, 242, 236, 0.96), rgba(247, 242, 236, 0.84));
   color: var(--ink);
+  border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
 }
 
+/* Base glass panel: content containers, lists, settings */
+.glass,
+.emerald-tile,
 .green-tile {
-  background-color: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-tile);
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-glass);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
   transition: transform 180ms ease-out, background-color 180ms ease-out, border-color 180ms ease-out;
 }
 
+.emerald-tile:hover,
 .green-tile:hover {
-  background-color: var(--surface-2);
-  border-color: rgba(221, 167, 127, 0.36);
+  background-color: rgba(247, 242, 236, 0.11);
+  border-color: rgba(214, 150, 92, 0.42);
   transform: translateY(-2px);
+}
+
+.light .emerald-tile:hover,
+.light .green-tile:hover {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+/* Focal panel: sign-in, upgrade prompts, key values */
+.glass--focal {
+  background: linear-gradient(160deg, rgba(247, 242, 236, 0.95), rgba(247, 242, 236, 0.82));
+  color: var(--bg-deep);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Hero accent: copper rim */
+.glass--copper {
+  border-top: 1px solid rgba(214, 150, 92, 0.7);
+  background: linear-gradient(160deg, rgba(184, 115, 51, 0.22), var(--glass-fill));
+}
+
+/* Primary action: solid copper, never glass */
+.pill-primary {
+  background: linear-gradient(135deg, #d6965c, var(--copper));
+  color: #06251d;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-weight: 600;
+  transition: transform 180ms ease-out, filter 180ms ease-out;
+}
+
+.pill-primary:hover {
+  filter: brightness(1.06);
+}
+
+/* Secondary action: glass pill */
+.pill-secondary {
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  color: var(--fg);
+  border-radius: 999px;
+  padding: 10px 20px;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 
 .copper-pill {
@@ -227,15 +307,37 @@ pre {
 
 .emerald-pill {
   border-radius: var(--radius-pill);
-  background-color: var(--bg-deep);
+  background: var(--glass-fill);
   color: var(--copper-300);
-  border: 1px solid var(--line);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   transition: background-color 180ms ease-out, border-color 180ms ease-out;
 }
 
 .emerald-pill:hover {
-  background-color: var(--surface-2);
+  background-color: rgba(247, 242, 236, 0.14);
   border-color: var(--copper-300);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass,
+  .emerald-tile,
+  .green-tile {
+    background: var(--glass-fill-strong);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .emerald-tile,
+  .green-tile,
+  .pill-secondary,
+  .emerald-pill {
+    background: var(--glass-fill-strong);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

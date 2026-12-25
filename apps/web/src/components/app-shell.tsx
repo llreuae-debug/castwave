@@ -7,6 +7,8 @@ import {
   BarChart3,
   Bell,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Clapperboard,
   CreditCard,
   Film,
@@ -96,6 +98,7 @@ export function AppShell({
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [createOpen, setCreateOpen] = useState(false);
   const [avatarOpen, setAvatarOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
@@ -111,7 +114,10 @@ export function AppShell({
   const unreadCount = notifications.filter((n) => !n.readAt).length;
   const initials = (userName || userEmail).slice(0, 2).toUpperCase();
 
-  const renderNavLink = (item: { href: string; label: string; icon: React.ElementType }) => {
+  const renderNavLink = (
+    item: { href: string; label: string; icon: React.ElementType },
+    compact = false
+  ) => {
     const Icon = item.icon;
     const active =
       item.href === '/'
@@ -121,12 +127,14 @@ export function AppShell({
       <Link
         key={item.href}
         href={item.href}
+        title={compact ? item.label : undefined}
         onClick={() => setDrawerOpen(false)}
         className={cn(
           'relative flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors',
+          compact && 'justify-center px-2',
           active
-            ? 'bg-bg-deep/70 text-copper-100'
-            : 'text-muted-foreground hover:bg-muted/70 hover:text-foreground'
+            ? 'bg-white/[0.1] text-copper-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
+            : 'text-muted-foreground hover:bg-white/[0.06] hover:text-foreground'
         )}
       >
         {active && (
@@ -136,41 +144,57 @@ export function AppShell({
             aria-hidden="true"
           />
         )}
-        <Icon className="h-4 w-4 shrink-0 text-copper-300" strokeWidth={1.5} />
-        <span>{item.label}</span>
+        <Icon className="h-4 w-4 shrink-0 text-copper-300" strokeWidth={1.6} />
+        {!compact && <span className="truncate">{item.label}</span>}
       </Link>
     );
   };
 
-  const sidebarContent = (
-    <div className="flex h-full flex-col justify-between overflow-y-auto p-4">
+  const renderSidebarContent = (compact = false) => (
+    <div className="flex h-full flex-col justify-between overflow-y-auto p-3.5">
       <div className="space-y-5">
-        <Link href="/" className="block px-2 pt-1">
-          <CastwaveLogo size={32} />
-        </Link>
+        <div className={cn('flex items-center pt-1', compact ? 'justify-center' : 'justify-between px-2')}>
+          <Link href="/">
+            <CastwaveLogo size={compact ? 26 : 30} showWordmark={!compact} />
+          </Link>
+          <button
+            type="button"
+            onClick={() => setSidebarCollapsed((c) => !c)}
+            aria-label={compact ? 'Expand sidebar' : 'Collapse sidebar'}
+            className="hidden rounded-lg border border-border bg-white/[0.05] p-1 text-copper-300 transition hover:bg-white/[0.1] lg:inline-flex"
+          >
+            {compact ? <ChevronRight className="h-3.5 w-3.5" /> : <ChevronLeft className="h-3.5 w-3.5" />}
+          </button>
+        </div>
 
         <nav className="space-y-1" aria-label="Main navigation">
-          {NAV_ITEMS.map(renderNavLink)}
+          {NAV_ITEMS.map((item) => renderNavLink(item, compact))}
         </nav>
 
         <div>
-          <p className="heading-display mb-2 px-3 text-[10px] tracking-[0.16em]">Publish</p>
+          {!compact && (
+            <p className="heading-display mb-2 px-3 text-[10px] tracking-[0.16em]">Publish</p>
+          )}
           <nav className="space-y-1" aria-label="Publish">
-            {PUBLISH_ITEMS.map(renderNavLink)}
+            {PUBLISH_ITEMS.map((item) => renderNavLink(item, compact))}
           </nav>
         </div>
 
         <div>
-          <p className="heading-display mb-2 px-3 text-[10px] tracking-[0.16em]">Destinations</p>
+          {!compact && (
+            <p className="heading-display mb-2 px-3 text-[10px] tracking-[0.16em]">Destinations</p>
+          )}
           <nav className="space-y-1" aria-label="Destinations">
-            {DEST_ITEMS.map(renderNavLink)}
+            {DEST_ITEMS.map((item) => renderNavLink(item, compact))}
           </nav>
         </div>
 
         <div>
-          <p className="heading-display mb-2 px-3 text-[10px] tracking-[0.16em]">Management</p>
+          {!compact && (
+            <p className="heading-display mb-2 px-3 text-[10px] tracking-[0.16em]">Management</p>
+          )}
           <nav className="space-y-1" aria-label="Management">
-            {MGMT_ITEMS.map(renderNavLink)}
+            {MGMT_ITEMS.map((item) => renderNavLink(item, compact))}
           </nav>
         </div>
       </div>
@@ -178,20 +202,26 @@ export function AppShell({
       <div className="space-y-2.5 border-t border-border pt-4">
         <Link
           href="/help"
+          title={compact ? 'Help' : undefined}
           onClick={() => setDrawerOpen(false)}
-          className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-muted/70 hover:text-foreground"
+          className={cn(
+            'flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-white/[0.06] hover:text-foreground',
+            compact && 'justify-center px-2'
+          )}
         >
-          <HelpCircle className="h-4 w-4 text-copper-300" strokeWidth={1.5} />
-          <span>Help</span>
+          <HelpCircle className="h-4 w-4 shrink-0 text-copper-300" strokeWidth={1.6} />
+          {!compact && <span>Help</span>}
         </Link>
-        <div className="rounded-2xl border border-border bg-bg-deep/70 px-3.5 py-2.5 text-xs">
-          <div className="flex items-center justify-between">
-            <span className="font-medium capitalize text-foreground">{planCode} Plan</span>
-            <Link href="/billing" className="font-semibold text-copper-300 hover:text-copper-100">
-              Upgrade ›
-            </Link>
+        {!compact && (
+          <div className="glass glass--copper rounded-2xl px-3.5 py-2.5 text-xs">
+            <div className="flex items-center justify-between">
+              <span className="font-medium capitalize text-foreground">{planCode} Plan</span>
+              <Link href="/billing" className="font-semibold text-copper-300 hover:text-copper-100">
+                Upgrade ›
+              </Link>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );
@@ -204,9 +234,14 @@ export function AppShell({
       >
         Skip to main content
       </a>
-      {/* Desktop sidebar */}
-      <aside className="hidden w-64 shrink-0 border-r border-border bg-card/90 backdrop-blur-xs lg:block">
-        {sidebarContent}
+      {/* Desktop collapsible glass sidebar */}
+      <aside
+        className={cn(
+          'hidden shrink-0 border-r border-border bg-white/[0.04] backdrop-blur-xl transition-all duration-200 lg:block',
+          sidebarCollapsed ? 'w-20' : 'w-64'
+        )}
+      >
+        {renderSidebarContent(sidebarCollapsed)}
       </aside>
 
       {/* Mobile drawer */}
@@ -217,7 +252,7 @@ export function AppShell({
             onClick={() => setDrawerOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative z-10 w-68 border-r border-border bg-card shadow-2xl">
+          <aside className="relative z-10 w-68 border-r border-border bg-card/95 backdrop-blur-xl shadow-2xl">
             <button
               type="button"
               onClick={() => setDrawerOpen(false)}
@@ -226,14 +261,14 @@ export function AppShell({
             >
               <X className="h-5 w-5" strokeWidth={1.5} />
             </button>
-            {sidebarContent}
+            {renderSidebarContent(false)}
           </aside>
         </div>
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top bar */}
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-bg-deep/75 px-4 backdrop-blur-md lg:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-bg-deep/70 px-4 backdrop-blur-xl lg:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"

@@ -115,8 +115,8 @@ export function AuthClient() {
         <CastwaveLogo variant="stacked" size={140} />
       </Link>
 
-      {/* Cream focal card on deep emerald */}
-      <div className="cream-card w-full max-w-md p-7 sm:p-9">
+      {/* Frosted cream focal glass card on deep emerald */}
+      <div className="glass glass--focal w-full max-w-md rounded-[28px] p-7 sm:p-9">
         <h1 className="font-display text-2xl font-normal uppercase tracking-[0.08em] text-ink">
           {mode === 'signin' ? 'Welcome back' : 'Create your account'}
         </h1>
